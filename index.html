@@ -155,12 +155,7 @@
       transition: filter 0.28s ease, opacity 0.28s ease;
     }
 
-    /* Unheard album: gentle grayscale */
-    .grid-item.unheard-album .cover-img,
-    .grid-item.unheard-album .cover-fallback {
-      filter: grayscale(100%) contrast(0.95);
-      opacity: 0.66;
-    }
+    /* Progressive color fill controlled inline by heard ratio */
     /* At least 1 track heard: vivid color + soft sky border */
     .grid-item.has-heard .cover-wrap {
       border-color: var(--accent);
@@ -863,10 +858,16 @@
           const item = document.createElement("div");
           item.className = "grid-item " + (allHeard ? "all-heard" : albumHeard > 0 ? "has-heard" : "unheard-album");
 
+          const ratio = album.tracks.length > 0 ? albumHeard / album.tracks.length : 0;
+          const grayPct = Math.round((1 - ratio) * 100);
+          const sat = (0.9 + 0.18 * ratio).toFixed(2);
+          const opac = (0.68 + 0.32 * ratio).toFixed(2);
+          const artStyle = `filter: grayscale(${grayPct}%) saturate(${sat}); opacity: ${opac};`;
+
           const coverUrl = ALBUM_COVERS[album.id];
           const coverInner = coverUrl
-            ? `<img class="cover-img" src="${coverUrl}" alt="${album.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cover-fallback',textContent:'💿'}))" />`
-            : `<div class="cover-fallback">${album.category === "unreleased" ? "❄️" : "💿"}</div>`;
+            ? `<img class="cover-img" style="${artStyle}" src="${coverUrl}" alt="${album.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cover-fallback',textContent:'💿',style:'${artStyle}'}))" />`
+            : `<div class="cover-fallback" style="${artStyle}">${album.category === "unreleased" ? "❄️" : "💿"}</div>`;
 
           const tagHtml = album.category === "jp" ? `<span class="cover-tag jp">JP</span>`
             : album.category === "ost" ? `<span class="cover-tag ost">OST</span>`
