@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>N.Flying 라이브 체크리스트 · sori.u1</title>
+  <title>N.Flying 라이브 체크리스트</title>
   <meta name="description" content="콘서트·페스티벌에서 직접 들은 엔플라잉(N.Flying) 곡을 앨범별로 체크하고 결과 카드를 저장해 보세요." />
   <meta property="og:title" content="N.Flying 라이브 체크리스트" />
   <meta property="og:description" content="콘서트에서 내가 들은 엔플라잉 노래는 몇 곡일까? 앨범별 체크 · 미발매곡 포함 · 결과 카드 저장" />
@@ -235,16 +235,50 @@
 
     .album-head {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      padding-bottom: 9px;
+      gap: 12px;
+      margin-bottom: 11px;
+      padding-bottom: 10px;
       border-bottom: 1px solid #eef4fa;
+    }
+
+    .album-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .album-cover {
+      width: 54px;
+      height: 54px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e9f2fa;
+      border: 1px solid #e1ebf5;
+      box-shadow: 0 3px 10px rgba(60, 96, 138, 0.12);
+    }
+
+    .album-cover-fallback {
+      width: 54px;
+      height: 54px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #dcebfb 0%, #c8dfed 100%);
+      border: 1px solid #d5e5f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #46739f;
     }
 
     .album-meta {
       min-width: 0;
+      flex: 1;
     }
 
     .album-badges {
@@ -494,7 +528,7 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="hero-eyebrow">sori.u1 · Live Setlist Archive</div>
+      <div class="hero-eyebrow">Live Setlist Archive</div>
       <h1>N.Flying 라이브 체크리스트</h1>
       <p class="hero-sub">콘서트·페스티벌에서 직접 들은 엔플라잉 노래를 체크해 보세요</p>
     </header>
@@ -530,7 +564,6 @@
 
     <footer class="footer">
       체크 기록은 이 기기 브라우저에 자동 저장돼요 · ~2026-12-27 기준 (중복곡 제외)<br />
-      @sori.u1
     </footer>
   </div>
 
@@ -554,6 +587,34 @@
 
     // Unique tracks ordered by release date (duplicates removed: e.g., Rooftop/Like a Flower kept in original singles,
     // Man on the Moon 10 tracks excluded from TURBULENCE repackage, Our Ending kept in pre-release single)
+    const ALBUM_COVERS = {
+  "kr-mini-1": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/10/c8/b5/10c8b5f8-777c-b337-c234-6246f2bf475a/8809435815348_cover.jpg/300x300bb.jpg",
+  "kr-single-1": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/28/20/3e282068-a89b-737e-70fe-3ac4ce45e8bc/8809435819285_cover.jpg/300x300bb.jpg",
+  "kr-mini-2": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3f/cd/09/3fcd0935-0c23-65e9-7aed-4812d624fe48/8804775082740_cover.jpg/300x300bb.jpg",
+  "kr-mini-3": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bf/ec/d1/bfecd1b8-fa12-c618-8285-21e185832d9b/8804775087387_cover.jpg/300x300bb.jpg",
+  "kr-mini-4": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/3d/c2/f23dc229-27b1-958d-170e-9ac5e4198595/8804775092374_cover.jpg/300x300bb.jpg",
+  "kr-ds-1": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/59/4d/e5/594de52d-1938-ed03-a924-17b0a0b8b47d/8804775098079_cover.jpg/300x300bb.jpg",
+  "kr-ds-2": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e7/cc/66/e7cc667d-5d21-21e8-114d-ec0778147be8/8804775120152_cover.jpg/300x300bb.jpg",
+  "kr-mini-5": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e5/84/a0/e584a0c7-8e2b-3ec1-fe8c-1fa2abf130f5/8804775126482_cover.jpg/300x300bb.jpg",
+  "kr-mini-6": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e4/74/c9/e474c966-4d07-89a5-9047-8f2ba53c26ec/8804775135392_cover.jpg/300x300bb.jpg",
+  "kr-ds-fine": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/81/78/93/8178933a-b846-c13a-24cb-a5e79b1664e2/8718857987260.png/300x300bb.jpg",
+  "kr-mini-7": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/d1/d0/d0d1d02b-77a0-294a-041e-fb651a8f3c71/8804775144332_cover.jpg/300x300bb.jpg",
+  "kr-ds-starlight": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/7b/8f/577b8f2f-29b1-52f0-1ba6-c7fe2809d322/8804775146459_cover.jpg/300x300bb.jpg",
+  "kr-full-1": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/c1/73/55c173c9-ee28-9526-1b06-6988f2a782d6/8804775163654_cover.jpg/300x300bb.jpg",
+  "kr-repack-1": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/fd/ab/38fdabe1-f447-405d-cc3c-582d07a1217a/8804775222764_cover.jpg/300x300bb.jpg",
+  "kr-mini-8": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/f9/f2/71f9f2f5-88e6-7856-cb74-49f7f5359ed0/8804775273438_cover.jpg/300x300bb.jpg",
+  "kr-ds-bm": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/15/87/72158774-52d9-ee08-a863-91fb8a33997d/8804775326622_cover.jpg/300x300bb.jpg",
+  "kr-ds-into": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e9/47/d0/e947d03a-5253-dd4a-a290-e5a5da5f0e9a/8804775305443_cover.jpg/300x300bb.jpg",
+  "kr-full-2": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/93/e3/0a93e3cb-f68c-ba7c-593e-63bd46a83c2a/8804775419249_cover.jpg/300x300bb.jpg",
+  "kr-ds-season": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/21/be/5b/21be5bed-72d4-7840-f38c-938c367f2183/8804775410321_cover.jpg/300x300bb.jpg",
+  "kr-ds-ending": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/ed/ec/32edecaa-2fbd-66d5-7d98-656e4757b055/8800388620652_cover.jpg/300x300bb.jpg",
+  "kr-mini-9": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/e8/28/19e8284b-957f-e247-0687-72fd11faff9b/8800388635656_cover.jpg/300x300bb.jpg",
+  "kr-ds-snowball": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f8/b1/2cf8b143-bbd3-5b71-2a30-a616f7251eae/8800388629211_cover.jpg/300x300bb.jpg",
+  "ost-all": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/0e/52/2d0e52f0-fbe0-c97b-9508-9dd9c2263729/FrontCoverImage_1.jpg/300x300bb.jpg",
+  "jp-singles": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/66/15/02/6615027d-0981-bbfd-cd38-70de390bfde3/4589907330374_cover.jpg/300x300bb.jpg",
+  "jp-album-1": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/33/45/69/3345699c-f132-6673-8312-b5015f2a4c87/4589907330282_cover.jpg/300x300bb.jpg"
+};
+
     const ALBUMS = [
       {
         id: "kr-mini-1",
@@ -1000,13 +1061,20 @@
 
         const head = document.createElement("div");
         head.className = "album-head";
+        const coverUrl = ALBUM_COVERS[album.id];
+        const coverHtml = coverUrl
+          ? `<img class="album-cover" src="${coverUrl}" alt="${album.title} 커버" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'album-cover-fallback',textContent:'💿'}))" />`
+          : `<div class="album-cover-fallback">${album.category === 'unreleased' ? '❄️' : '💿'}</div>`;
         head.innerHTML = `
-          <div class="album-meta">
-            <div class="album-badges">
-              <span class="${badgeClass(album.category)}">${album.badge}</span>
-              <span class="album-date">${album.date}</span>
+          <div class="album-left">
+            ${coverHtml}
+            <div class="album-meta">
+              <div class="album-badges">
+                <span class="${badgeClass(album.category)}">${album.badge}</span>
+                <span class="album-date">${album.date}</span>
+              </div>
+              <h2 class="album-title">${album.title}</h2>
             </div>
-            <h2 class="album-title">${album.title}</h2>
           </div>
           <div class="album-count">${albumHeard} / ${album.tracks.length}</div>
         `;
@@ -1232,7 +1300,7 @@
       const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       ctx.fillStyle = "#486b8f";
       ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(`${dateStr}  ·  @sori.u1`, W / 2, 1232);
+      ctx.fillText(dateStr, W / 2, 1232);
 
       return canvas.toDataURL("image/png");
     }
