@@ -1041,7 +1041,19 @@
       }
     });
 
-    function generateResultCard() {
+    function loadCoverImage(url) {
+      return new Promise(resolve => {
+        if (!url) { resolve(null); return; }
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        const timer = setTimeout(() => resolve(null), 5000);
+        img.onload = () => { clearTimeout(timer); resolve(img); };
+        img.onerror = () => { clearTimeout(timer); resolve(null); };
+        img.src = url;
+      });
+    }
+
+    async function generateResultCard() {
       const canvas = document.getElementById("cardCanvas");
       const ctx = canvas.getContext("2d");
       const W = 1080, H = 1350;
@@ -1055,58 +1067,76 @@
         ctx.beginPath(); ctx.arc(((i * 257) % (W - 80)) + 40, ((i * 397) % (H - 80)) + 40, (i % 4) + 2, 0, Math.PI * 2); ctx.fill();
       }
 
-      const pad = 74;
-      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      const pad = 70;
+      ctx.fillStyle = "rgba(255,255,255,0.93)";
       ctx.beginPath(); ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, 44); ctx.fill();
       ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke();
 
       ctx.textAlign = "center";
       ctx.fillStyle = "#5b82a8"; ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText("N.FLYING LIVE SETLIST CHECKLIST", W / 2, 168);
+      ctx.fillText("N.FLYING LIVE SETLIST CHECKLIST", W / 2, 162);
 
-      ctx.fillStyle = "#1f3246"; ctx.font = "800 58px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText("엔플라잉 라이브 기록", W / 2, 248);
+      ctx.fillStyle = "#1f3246"; ctx.font = "800 56px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText("엔플라잉 라이브 기록", W / 2, 240);
 
       const { heard, total } = getCounts();
       const unheard = total - heard;
       ctx.fillStyle = "#e8f2fc";
-      ctx.beginPath(); ctx.roundRect(W / 2 - 280, 305, 560, 180, 34); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(W / 2 - 280, 294, 560, 174, 34); ctx.fill();
 
-      ctx.fillStyle = "#52789e"; ctx.font = "700 28px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText("지금까지 라이브로 들은 곡", W / 2, 368);
+      ctx.fillStyle = "#52789e"; ctx.font = "700 27px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText("지금까지 라이브로 들은 곡", W / 2, 354);
 
-      ctx.fillStyle = "#2b5e91"; ctx.font = "800 84px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(`${heard}곡`, W / 2, 456);
+      ctx.fillStyle = "#2b5e91"; ctx.font = "800 82px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText(`${heard}곡`, W / 2, 440);
 
-      ctx.fillStyle = "#62768c"; ctx.font = "600 28px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(`전체 ${total}곡 중 · 아직 못 들은 곡 ${unheard}곡`, W / 2, 540);
+      ctx.fillStyle = "#62768c"; ctx.font = "600 27px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText(`전체 ${total}곡 중 · 아직 못 들은 곡 ${unheard}곡`, W / 2, 522);
 
       ctx.strokeStyle = "#e4eef7"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(154, 588); ctx.lineTo(W - 154, 588); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(148, 568); ctx.lineTo(W - 148, 568); ctx.stroke();
 
       const topList = ALBUMS.filter(isAlbumIncluded)
-        .map(a => ({ title: a.title, heard: a.tracks.filter(t => !!state.checked[t.id]).length, total: a.tracks.length }))
+        .map(a => ({ id: a.id, title: a.title, heard: a.tracks.filter(t => !!state.checked[t.id]).length, total: a.tracks.length }))
         .sort((a, b) => b.heard - a.heard).slice(0, 6);
 
-      ctx.textAlign = "left"; ctx.fillStyle = "#2e4863";
-      ctx.font = "800 30px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText("앨범별 들은 곡 TOP 6", 154, 650);
+      const loadedCovers = await Promise.all(topList.map(item => loadCoverImage(ALBUM_COVERS[item.id])));
 
-      let y = 716;
-      for (const item of topList) {
+      ctx.textAlign = "left"; ctx.fillStyle = "#2e4863";
+      ctx.font = "800 29px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText("앨범별 들은 곡 TOP 6", 148, 628);
+
+      let y = 656;
+      for (let idx = 0; idx < topList.length; idx++) {
+        const item = topList[idx];
+        const coverImg = loadedCovers[idx];
+        const rowH = 74;
+
         ctx.fillStyle = "#f7fbff";
-        ctx.beginPath(); ctx.roundRect(154, y - 40, W - 308, 68, 18); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(148, y, W - 296, rowH, 18); ctx.fill();
         ctx.strokeStyle = "#e2ecf6"; ctx.lineWidth = 1.5; ctx.stroke();
 
+        const cx = 160, cy = y + 10, cs = 54;
+        ctx.save();
+        ctx.beginPath(); ctx.roundRect(cx, cy, cs, cs, 11); ctx.clip();
+        if (coverImg) {
+          ctx.drawImage(coverImg, cx, cy, cs, cs);
+        } else {
+          ctx.fillStyle = "#dcebfb"; ctx.fillRect(cx, cy, cs, cs);
+        }
+        ctx.restore();
+        ctx.strokeStyle = "rgba(120,150,185,0.22)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(cx, cy, cs, cs, 11); ctx.stroke();
+
         ctx.textAlign = "left"; ctx.fillStyle = "#1f3246";
-        ctx.font = "700 27px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-        const dt = item.title.length > 18 ? item.title.slice(0, 17) + "…" : item.title;
-        ctx.fillText(dt, 182, y + 4);
+        ctx.font = "700 26px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+        const dt = item.title.length > 16 ? item.title.slice(0, 15) + "…" : item.title;
+        ctx.fillText(dt, 232, y + 46);
 
         ctx.textAlign = "right"; ctx.fillStyle = item.heard > 0 ? "#2f679e" : "#8ea0b2";
-        ctx.font = "800 27px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-        ctx.fillText(`${item.heard} / ${item.total}`, W - 182, y + 4);
-        y += 82;
+        ctx.font = "800 26px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+        ctx.fillText(`${item.heard} / ${item.total}`, W - 172, y + 46);
+        y += 86;
       }
 
       ctx.textAlign = "center";
@@ -1116,21 +1146,32 @@
         state.showUnreleased ? "미발매 O" : "미발매 X"
       ].join("  ·  ");
       ctx.fillStyle = "#7a8ea3"; ctx.font = "600 22px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(opts, W / 2, 1188);
+      ctx.fillText(opts, W / 2, 1200);
 
       const d = new Date();
       const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       ctx.fillStyle = "#486b8f"; ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(dateStr, W / 2, 1232);
+      ctx.fillText(dateStr, W / 2, 1242);
 
       return canvas.toDataURL("image/png");
     }
 
     let lastCardDataUrl = "";
-    document.getElementById("saveCardBtn").addEventListener("click", () => {
-      lastCardDataUrl = generateResultCard();
-      document.getElementById("resultImg").src = lastCardDataUrl;
-      document.getElementById("modalBackdrop").classList.add("open");
+    document.getElementById("saveCardBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveCardBtn");
+      const orig = btn.textContent;
+      btn.textContent = "만드는 중…";
+      btn.disabled = true;
+      try {
+        lastCardDataUrl = await generateResultCard();
+        document.getElementById("resultImg").src = lastCardDataUrl;
+        document.getElementById("modalBackdrop").classList.add("open");
+      } catch (e) {
+        showToast("카드 생성 중 오류가 났어요. 다시 눌러 주세요!");
+      } finally {
+        btn.textContent = orig;
+        btn.disabled = false;
+      }
     });
     document.getElementById("closeModalBtn").addEventListener("click", () => {
       document.getElementById("modalBackdrop").classList.remove("open");
