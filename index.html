@@ -73,7 +73,7 @@
     }
     .summary-top {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 9px;
+      gap: 10px; margin-bottom: 10px;
     }
     .count-box { display: flex; align-items: baseline; gap: 5px; }
     .count-label { font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -93,17 +93,36 @@
     }
     .btn-ghost { background: var(--chip-bg); color: var(--muted); border-color: var(--card-border); }
 
-    .controls { display: flex; flex-direction: column; gap: 7px; }
+    /* Segmented View Tabs */
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #e9f1f9;
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 9px;
+    }
+    .seg-btn {
+      appearance: none; border: none; background: transparent;
+      color: #5c7086; font-family: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 7px 6px; border-radius: 9px; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .seg-btn.active {
+      background: #fff; color: var(--accent-dark);
+      box-shadow: 0 2px 8px rgba(42, 78, 118, 0.12);
+    }
+
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .chip {
       appearance: none; border: 1px solid var(--card-border); background: #fff;
-      color: var(--muted); border-radius: 999px; padding: 5px 11px;
-      font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+      color: var(--muted); border-radius: 999px; padding: 4.5px 10.5px;
+      font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
-    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); font-weight: 700; }
     .chip.toggle.on { background: #2f4b68; border-color: #2f4b68; color: #fff; }
 
-    /* 3-Column Album Showcase Grid */
+    /* 3-Column Album Grid (Grayscale -> Color!) */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -111,62 +130,62 @@
     }
 
     .grid-item {
-      cursor: pointer;
-      user-select: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      cursor: pointer; user-select: none;
+      display: flex; flex-direction: column; gap: 6px;
       transition: transform 0.14s ease;
     }
     .grid-item:active { transform: scale(0.96); }
 
     .cover-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 15px;
-      overflow: hidden;
+      position: relative; width: 100%; aspect-ratio: 1 / 1;
+      border-radius: 15px; overflow: hidden;
       background: #e9f2fa;
       border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 6px 18px rgba(60, 96, 138, 0.12);
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 6px 18px rgba(60, 96, 138, 0.10);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .grid-item.has-heard .cover-wrap {
-      border-color: var(--accent);
-      box-shadow: 0 8px 20px rgba(78, 132, 184, 0.24);
-    }
-    .grid-item.all-heard .cover-wrap {
-      border-color: #2f6ca8;
-    }
-    .grid-item.dimmed { opacity: 0.42; }
-
     .cover-img {
       width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: filter 0.28s ease, opacity 0.28s ease;
     }
     .cover-fallback {
       width: 100%; height: 100%;
       background: linear-gradient(135deg, #dcebfb 0%, #c8dfed 100%);
       display: flex; align-items: center; justify-content: center; font-size: 34px;
+      transition: filter 0.28s ease, opacity 0.28s ease;
+    }
+
+    /* Unheard album: gentle grayscale */
+    .grid-item.unheard-album .cover-img,
+    .grid-item.unheard-album .cover-fallback {
+      filter: grayscale(100%) contrast(0.95);
+      opacity: 0.66;
+    }
+    /* At least 1 track heard: vivid color + soft sky border */
+    .grid-item.has-heard .cover-wrap {
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(78, 132, 184, 0.24);
+    }
+    /* All tracks heard: deep blue border */
+    .grid-item.all-heard .cover-wrap {
+      border-color: #265f99;
+      box-shadow: 0 9px 22px rgba(38, 95, 153, 0.30);
     }
 
     .cover-pill {
       position: absolute; right: 6px; bottom: 6px;
-      background: rgba(31, 50, 70, 0.78);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      font-size: 10.5px; font-weight: 800;
-      padding: 2px 7px; border-radius: 999px;
-      line-height: 1.3;
+      background: rgba(31, 50, 70, 0.72);
+      backdrop-filter: blur(4px); color: #fff;
+      font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; line-height: 1.3;
     }
     .grid-item.has-heard .cover-pill { background: var(--accent-dark); }
-    .grid-item.all-heard .cover-pill { background: #1d578f; }
+    .grid-item.all-heard .cover-pill { background: #1c538a; }
 
     .cover-tag {
       position: absolute; left: 6px; top: 6px;
-      background: rgba(255, 255, 255, 0.88);
-      color: #3f5d7c;
-      font-size: 9px; font-weight: 800;
-      padding: 1.5px 5.5px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.9); color: #3f5d7c;
+      font-size: 9px; font-weight: 800; padding: 1.5px 5.5px; border-radius: 6px;
     }
     .cover-tag.jp { color: #5b54a3; }
     .cover-tag.ost { color: #b26532; }
@@ -174,29 +193,69 @@
 
     .grid-title {
       font-size: 11.5px; font-weight: 700; color: var(--ink);
-      text-align: center;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      padding: 0 2px;
+      text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px;
     }
-    .grid-date {
-      font-size: 10px; color: #8294a8; text-align: center; margin-top: -5px;
-    }
+    .grid-item.unheard-album .grid-title { color: #718396; font-weight: 600; }
+    .grid-date { font-size: 10px; color: #8c9db0; text-align: center; margin-top: -5px; }
 
-    /* Bottom Sheet Modal for Selected Album */
+    /* Flat Individual Song List (Heard / Unheard tabs) */
+    .flat-wrap {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .flat-meta-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 2px 4px 6px; font-size: 12.5px; font-weight: 700; color: var(--muted);
+      border-bottom: 1px solid #eef4fa;
+    }
+    .flat-track {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 11px; border-radius: 13px;
+      border: 1px solid #e7eff8; background: #fafcff;
+      cursor: pointer; user-select: none; transition: all 0.14s ease;
+    }
+    .flat-track.checked { background: var(--checked-bg); border-color: var(--checked-border); }
+    .mini-cover {
+      width: 44px; height: 44px; border-radius: 9px; object-fit: cover;
+      flex-shrink: 0; background: #e9f2fa; border: 1px solid #e1ebf5;
+    }
+    .mini-fallback {
+      width: 44px; height: 44px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #dcebfb 0%, #c8dfed 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .flat-info { min-width: 0; flex: 1; }
+    .flat-name { font-size: 13.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+    .flat-track.checked .flat-name { color: #244b72; }
+    .flat-album {
+      font-size: 11px; color: #7a8fa5;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .check {
+      width: 22px; height: 22px; border-radius: 7px;
+      border: 1.8px solid #b8cde0; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 13px; font-weight: 900; color: transparent;
+    }
+    .checked .check { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Bottom Sheet Modal for Album Tracks */
     .sheet-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(20, 32, 46, 0.54);
-      backdrop-filter: blur(4px);
-      display: none; align-items: flex-end; justify-content: center;
-      z-index: 40;
+      position: fixed; inset: 0; background: rgba(20, 32, 46, 0.54);
+      backdrop-filter: blur(4px); display: none;
+      align-items: flex-end; justify-content: center; z-index: 40;
     }
     .sheet-backdrop.open { display: flex; }
-
     .sheet {
-      width: 100%; max-width: 600px;
-      max-height: 82vh;
-      background: #fff;
-      border-radius: 24px 24px 0 0;
+      width: 100%; max-width: 600px; max-height: 82vh;
+      background: #fff; border-radius: 24px 24px 0 0;
       padding: 10px 16px 24px;
       box-shadow: 0 -16px 48px rgba(18, 36, 56, 0.22);
       display: flex; flex-direction: column;
@@ -206,78 +265,35 @@
       from { transform: translateY(36px); opacity: 0.7; }
       to { transform: translateY(0); opacity: 1; }
     }
-
-    .sheet-handle {
-      width: 40px; height: 4px; border-radius: 999px;
-      background: #d5e2ef; margin: 2px auto 12px; flex-shrink: 0;
-    }
-    .sheet-head {
-      display: flex; align-items: center; gap: 12px;
-      padding-bottom: 12px; border-bottom: 1px solid #eef4fa;
-      flex-shrink: 0;
-    }
-    .sheet-cover {
-      width: 64px; height: 64px; border-radius: 12px; object-fit: cover;
-      flex-shrink: 0; background: #e9f2fa; border: 1px solid #e1ebf5;
-    }
-    .sheet-fallback {
-      width: 64px; height: 64px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, #dcebfb 0%, #c8dfed 100%);
-      display: flex; align-items: center; justify-content: center; font-size: 26px;
-    }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: #d5e2ef; margin: 2px auto 12px; flex-shrink: 0; }
+    .sheet-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #eef4fa; flex-shrink: 0; }
+    .sheet-cover { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex-shrink: 0; background: #e9f2fa; border: 1px solid #e1ebf5; }
+    .sheet-fallback { width: 64px; height: 64px; border-radius: 12px; flex-shrink: 0; background: linear-gradient(135deg, #dcebfb 0%, #c8dfed 100%); display: flex; align-items: center; justify-content: center; font-size: 26px; }
     .sheet-meta { min-width: 0; flex: 1; }
     .badges { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; flex-wrap: wrap; }
-    .badge {
-      display: inline-block; font-size: 10.5px; font-weight: 700;
-      padding: 2px 7px; border-radius: 6px; background: #eef4fa; color: #4f6f8f;
-    }
+    .badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #eef4fa; color: #4f6f8f; }
     .badge.jp { background: #f0effc; color: #5b54a3; }
     .badge.ost { background: #fff2e8; color: #b26532; }
     .badge.unreleased { background: #e9f6f3; color: #2e7a6b; }
     .sheet-date { font-size: 11px; color: #8294a8; }
     .sheet-title { margin: 0; font-size: 17px; font-weight: 800; color: #1f2e3e; }
-    .sheet-count {
-      font-size: 12px; font-weight: 700; color: var(--accent-dark);
-      background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; flex-shrink: 0;
-    }
+    .sheet-count { font-size: 12px; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
 
-    .sheet-tracks {
-      overflow-y: auto; -webkit-overflow-scrolling: touch;
-      padding: 12px 0; display: flex; flex-direction: column; gap: 8px;
-      flex: 1; min-height: 0;
-    }
-    .track {
-      display: flex; align-items: center; gap: 11px;
-      padding: 11px 13px; border-radius: 13px;
-      border: 1px solid #e7eff8; background: #fafcff;
-      cursor: pointer; user-select: none;
-    }
+    .sheet-tracks { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 0; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+    .track { display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 13px; border: 1px solid #e7eff8; background: #fafcff; cursor: pointer; user-select: none; }
     .track.checked { background: var(--checked-bg); border-color: var(--checked-border); }
-    .check {
-      width: 21px; height: 21px; border-radius: 7px;
-      border: 1.8px solid #b8cde0; background: #fff;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; font-size: 13px; font-weight: 900; color: transparent;
-    }
-    .track.checked .check { background: var(--accent); border-color: var(--accent); color: #fff; }
     .track-text { min-width: 0; flex: 1; }
     .track-name { font-size: 14px; font-weight: 600; color: var(--ink); word-break: keep-all; }
     .track.checked .track-name { color: #244b72; font-weight: 700; }
     .track-sub { font-size: 11.5px; color: #7c8fa3; margin-top: 1px; }
 
-    .sheet-foot {
-      display: flex; gap: 8px; padding-top: 10px;
-      border-top: 1px solid #eef4fa; flex-shrink: 0;
-    }
+    .sheet-foot { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #eef4fa; flex-shrink: 0; }
     .sheet-foot .btn { padding: 10px; font-size: 13px; }
     .sheet-foot .nav { flex: 1; background: #f2f7fc; color: var(--ink); border: 1px solid var(--card-border); }
     .sheet-foot .close { flex: 1.2; background: #2f4b68; color: #fff; }
     .sheet-foot .nav:disabled { opacity: 0.4; }
 
-    .empty {
-      text-align: center; padding: 30px 16px; color: var(--muted); font-size: 13.5px;
-      grid-column: 1 / -1;
-    }
+    .empty { text-align: center; padding: 34px 16px; color: var(--muted); font-size: 13.5px; }
 
     .footer { text-align: center; margin-top: 24px; font-size: 12px; color: #8294a8; }
 
@@ -313,7 +329,7 @@
     <header class="hero">
       <div class="hero-eyebrow">Live Setlist Archive</div>
       <h1>N.Flying 라이브 체크리스트</h1>
-      <p class="hero-sub">앨범 커버를 눌러 들은 곡을 체크해 보세요</p>
+      <p class="hero-sub">체크할수록 흑백 커버가 컬러로 물들어요</p>
     </header>
 
     <section class="summary" aria-label="요약 및 필터">
@@ -329,21 +345,20 @@
         </div>
       </div>
 
-      <div class="controls">
-        <div class="chip-row" role="group" aria-label="상태 필터">
-          <button class="chip active" data-filter="all" type="button">전체</button>
-          <button class="chip" data-filter="heard" type="button">들은 곡</button>
-          <button class="chip" data-filter="unheard" type="button">못 들은 곡</button>
-        </div>
-        <div class="chip-row" role="group" aria-label="카테고리 포함 설정">
-          <button class="chip toggle on" id="toggleJp" type="button">일본곡 포함</button>
-          <button class="chip toggle on" id="toggleOst" type="button">OST · 경연 포함</button>
-          <button class="chip toggle on" id="toggleUnreleased" type="button">미발매곡 포함</button>
-        </div>
+      <div class="seg" role="tablist" aria-label="보기 방식">
+        <button class="seg-btn active" data-filter="all" type="button">전체 앨범</button>
+        <button class="seg-btn" data-filter="heard" type="button">들은 곡</button>
+        <button class="seg-btn" data-filter="unheard" type="button">못 들은 곡</button>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="카테고리 포함 설정">
+        <button class="chip toggle on" id="toggleJp" type="button">일본곡 포함</button>
+        <button class="chip toggle on" id="toggleOst" type="button">OST · 경연 포함</button>
+        <button class="chip toggle on" id="toggleUnreleased" type="button">미발매곡 포함</button>
       </div>
     </section>
 
-    <main class="grid" id="albumGrid" aria-label="앨범 커버 목록"></main>
+    <main id="mainContent" aria-label="앨범 및 곡 목록"></main>
 
     <footer class="footer">
       체크 기록은 이 기기 브라우저에 자동 저장돼요 · ~2026-12-27 기준 (중복곡 제외)
@@ -817,59 +832,116 @@
       return "badge";
     }
 
-    function renderGrid() {
+    function renderMain() {
       const { heard, total } = getCounts();
+      const unheard = total - heard;
       document.getElementById("heardCount").textContent = heard;
       document.getElementById("visibleTotal").textContent = total;
 
       document.querySelectorAll("[data-filter]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+        const f = btn.dataset.filter;
+        btn.classList.toggle("active", f === state.filter);
+        if (f === "heard") btn.textContent = `들은 곡 (${heard})`;
+        if (f === "unheard") btn.textContent = `못 들은 곡 (${unheard})`;
       });
       document.getElementById("toggleJp").classList.toggle("on", state.showJp);
       document.getElementById("toggleOst").classList.toggle("on", state.showOst);
       document.getElementById("toggleUnreleased").classList.toggle("on", state.showUnreleased);
 
-      const grid = document.getElementById("albumGrid");
-      grid.innerHTML = "";
+      const container = document.getElementById("mainContent");
+      container.innerHTML = "";
       const visibleAlbums = ALBUMS.filter(isAlbumIncluded);
 
-      for (const album of visibleAlbums) {
-        const albumHeard = album.tracks.filter(t => !!state.checked[t.id]).length;
-        const filteredCount = album.tracks.filter(t => {
-          const isChecked = !!state.checked[t.id];
-          if (state.filter === "heard") return isChecked;
-          if (state.filter === "unheard") return !isChecked;
-          return true;
-        }).length;
+      if (state.filter === "all") {
+        // 3-Column Album Cover Showcase (Grayscale -> Color)
+        const grid = document.createElement("div");
+        grid.className = "grid";
 
-        const item = document.createElement("div");
-        let cls = "grid-item";
-        if (albumHeard > 0) cls += " has-heard";
-        if (albumHeard === album.tracks.length && album.tracks.length > 0) cls += " all-heard";
-        if (filteredCount === 0) cls += " dimmed";
-        item.className = cls;
+        for (const album of visibleAlbums) {
+          const albumHeard = album.tracks.filter(t => !!state.checked[t.id]).length;
+          const allHeard = albumHeard === album.tracks.length && album.tracks.length > 0;
+          const item = document.createElement("div");
+          item.className = "grid-item " + (allHeard ? "all-heard" : albumHeard > 0 ? "has-heard" : "unheard-album");
 
-        const coverUrl = ALBUM_COVERS[album.id];
-        const coverInner = coverUrl
-          ? `<img class="cover-img" src="${coverUrl}" alt="${album.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cover-fallback',textContent:'💿'}))" />`
-          : `<div class="cover-fallback">${album.category === "unreleased" ? "❄️" : "💿"}</div>`;
+          const coverUrl = ALBUM_COVERS[album.id];
+          const coverInner = coverUrl
+            ? `<img class="cover-img" src="${coverUrl}" alt="${album.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cover-fallback',textContent:'💿'}))" />`
+            : `<div class="cover-fallback">${album.category === "unreleased" ? "❄️" : "💿"}</div>`;
 
-        const tagHtml = album.category === "jp" ? `<span class="cover-tag jp">JP</span>`
-          : album.category === "ost" ? `<span class="cover-tag ost">OST</span>`
-          : album.category === "unreleased" ? `<span class="cover-tag unreleased">미발매</span>`
-          : "";
+          const tagHtml = album.category === "jp" ? `<span class="cover-tag jp">JP</span>`
+            : album.category === "ost" ? `<span class="cover-tag ost">OST</span>`
+            : album.category === "unreleased" ? `<span class="cover-tag unreleased">미발매</span>`
+            : "";
 
-        item.innerHTML = `
-          <div class="cover-wrap">
-            ${coverInner}
-            ${tagHtml}
-            <span class="cover-pill">${albumHeard}/${album.tracks.length}</span>
-          </div>
-          <div class="grid-title">${album.title}</div>
-          <div class="grid-date">${album.date.slice(0, 4)}</div>
+          item.innerHTML = `
+            <div class="cover-wrap">
+              ${coverInner}
+              ${tagHtml}
+              <span class="cover-pill">${allHeard ? `${albumHeard}/${album.tracks.length} ✓` : `${albumHeard}/${album.tracks.length}`}</span>
+            </div>
+            <div class="grid-title">${album.title}</div>
+            <div class="grid-date">${album.date.slice(0, 4)}</div>
+          `;
+          item.addEventListener("click", () => openSheet(album.id));
+          grid.appendChild(item);
+        }
+        container.appendChild(grid);
+      } else {
+        // Individual Song Flat List for Heard / Unheard
+        const flatSongs = [];
+        for (const album of visibleAlbums) {
+          for (const track of album.tracks) {
+            const isChecked = !!state.checked[track.id];
+            if (state.filter === "heard" && isChecked) flatSongs.push({ album, track, isChecked });
+            if (state.filter === "unheard" && !isChecked) flatSongs.push({ album, track, isChecked });
+          }
+        }
+
+        const wrap = document.createElement("div");
+        wrap.className = "flat-wrap";
+
+        const bar = document.createElement("div");
+        bar.className = "flat-meta-bar";
+        bar.innerHTML = `
+          <span>${state.filter === "heard" ? "내가 라이브로 들은 곡" : "아직 못 들은 곡"}</span>
+          <span>총 ${flatSongs.length}곡</span>
         `;
-        item.addEventListener("click", () => openSheet(album.id));
-        grid.appendChild(item);
+        wrap.appendChild(bar);
+
+        if (flatSongs.length === 0) {
+          const emp = document.createElement("div");
+          emp.className = "empty";
+          emp.textContent = state.filter === "heard"
+            ? "아직 체크한 곡이 없어요. '전체 앨범' 탭에서 앨범을 눌러 체크해 보세요!"
+            : "표시된 모든 곡을 라이브로 다 들으셨어요! 🎉";
+          wrap.appendChild(emp);
+        } else {
+          for (const { album, track, isChecked } of flatSongs) {
+            const row = document.createElement("div");
+            row.className = "flat-track" + (isChecked ? " checked" : "");
+            const coverUrl = ALBUM_COVERS[album.id];
+            const miniInner = coverUrl
+              ? `<img class="mini-cover" src="${coverUrl}" alt="${album.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'mini-fallback',textContent:'💿'}))" />`
+              : `<div class="mini-fallback">${album.category === "unreleased" ? "❄️" : "💿"}</div>`;
+
+            row.innerHTML = `
+              <div class="check">✓</div>
+              ${miniInner}
+              <div class="flat-info">
+                <div class="flat-name">${track.name}</div>
+                <div class="flat-album">${album.title}${track.sub ? " · " + track.sub : ""}</div>
+              </div>
+            `;
+            row.addEventListener("click", () => {
+              if (state.checked[track.id]) delete state.checked[track.id];
+              else state.checked[track.id] = true;
+              persist();
+              renderMain();
+            });
+            wrap.appendChild(row);
+          }
+        }
+        container.appendChild(wrap);
       }
     }
 
@@ -913,36 +985,25 @@
 
       const tracksEl = document.getElementById("sheetTracks");
       tracksEl.innerHTML = "";
-      const filteredTracks = album.tracks.filter(t => {
-        const isChecked = !!state.checked[t.id];
-        if (state.filter === "heard") return isChecked;
-        if (state.filter === "unheard") return !isChecked;
-        return true;
-      });
-
-      if (filteredTracks.length === 0) {
-        tracksEl.innerHTML = `<div class="empty">${state.filter === "heard" ? "이 앨범에서 아직 체크한 곡이 없어요." : "이 앨범 곡을 모두 들으셨어요! 🎉"}</div>`;
-      } else {
-        for (const track of filteredTracks) {
-          const isChecked = !!state.checked[track.id];
-          const el = document.createElement("div");
-          el.className = "track" + (isChecked ? " checked" : "");
-          el.innerHTML = `
-            <div class="check">✓</div>
-            <div class="track-text">
-              <div class="track-name">${track.name}</div>
-              ${track.sub ? `<div class="track-sub">${track.sub}</div>` : ""}
-            </div>
-          `;
-          el.addEventListener("click", () => {
-            if (state.checked[track.id]) delete state.checked[track.id];
-            else state.checked[track.id] = true;
-            persist();
-            renderGrid();
-            renderSheet();
-          });
-          tracksEl.appendChild(el);
-        }
+      for (const track of album.tracks) {
+        const isChecked = !!state.checked[track.id];
+        const el = document.createElement("div");
+        el.className = "track" + (isChecked ? " checked" : "");
+        el.innerHTML = `
+          <div class="check">✓</div>
+          <div class="track-text">
+            <div class="track-name">${track.name}</div>
+            ${track.sub ? `<div class="track-sub">${track.sub}</div>` : ""}
+          </div>
+        `;
+        el.addEventListener("click", () => {
+          if (state.checked[track.id]) delete state.checked[track.id];
+          else state.checked[track.id] = true;
+          persist();
+          renderMain();
+          renderSheet();
+        });
+        tracksEl.appendChild(el);
       }
 
       const prevBtn = document.getElementById("sheetPrev");
@@ -967,16 +1028,16 @@
     }
 
     document.querySelectorAll("[data-filter]").forEach(btn => {
-      btn.addEventListener("click", () => { state.filter = btn.dataset.filter; persist(); renderGrid(); });
+      btn.addEventListener("click", () => { state.filter = btn.dataset.filter; persist(); renderMain(); });
     });
-    document.getElementById("toggleJp").addEventListener("click", () => { state.showJp = !state.showJp; persist(); renderGrid(); });
-    document.getElementById("toggleOst").addEventListener("click", () => { state.showOst = !state.showOst; persist(); renderGrid(); });
-    document.getElementById("toggleUnreleased").addEventListener("click", () => { state.showUnreleased = !state.showUnreleased; persist(); renderGrid(); });
+    document.getElementById("toggleJp").addEventListener("click", () => { state.showJp = !state.showJp; persist(); renderMain(); });
+    document.getElementById("toggleOst").addEventListener("click", () => { state.showOst = !state.showOst; persist(); renderMain(); });
+    document.getElementById("toggleUnreleased").addEventListener("click", () => { state.showUnreleased = !state.showUnreleased; persist(); renderMain(); });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       if (Object.keys(state.checked).length === 0) { showToast("초기화할 체크 기록이 없어요."); return; }
       if (confirm("체크한 들은 곡 기록을 모두 초기화할까요?")) {
-        state.checked = {}; persist(); renderGrid(); if (openAlbumId) renderSheet(); showToast("초기화했어요!");
+        state.checked = {}; persist(); renderMain(); if (openAlbumId) renderSheet(); showToast("초기화했어요!");
       }
     });
 
@@ -1085,7 +1146,7 @@
       showToast("결과 카드를 저장했어요!");
     });
 
-    renderGrid();
+    renderMain();
   </script>
 </body>
 </html>
