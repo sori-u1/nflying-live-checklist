@@ -13,24 +13,21 @@
     :root {
       --bg-top: #edf4fb;
       --bg-bottom: #f7faff;
-      --card: rgba(255, 255, 255, 0.90);
+      --card: rgba(255, 255, 255, 0.94);
       --card-border: #dce8f5;
       --ink: #1e2a38;
       --muted: #687a8f;
       --accent: #5d95cb;
-      --accent-dark: #3f73a6;
+      --accent-dark: #3a6fa3;
       --accent-soft: #e8f2fc;
       --chip-bg: #eef4fa;
       --checked-bg: #eef6ff;
       --checked-border: #8ebae3;
-      --shadow: 0 8px 28px rgba(74, 118, 166, 0.08);
-      --radius: 18px;
+      --shadow: 0 10px 30px rgba(74, 118, 166, 0.09);
+      --radius: 20px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -41,488 +38,237 @@
         radial-gradient(circle at 12% 4%, #dcebfb 0%, transparent 45%),
         radial-gradient(circle at 90% 8%, #e4effa 0%, transparent 42%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      padding: 20px 14px 64px;
+      padding: 16px 14px 48px;
       line-height: 1.45;
     }
 
-    .wrap {
-      max-width: 640px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 600px; margin: 0 auto; }
 
-    /* Header */
+    /* Compact Header */
     .hero {
       text-align: center;
-      padding: 22px 18px 20px;
-      border-radius: 22px;
+      padding: 16px 16px 14px;
+      border-radius: 20px;
       background:
-        radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.58) 0%, rgba(210, 228, 245, 0.35) 55%, rgba(168, 198, 226, 0.45) 100%),
+        radial-gradient(ellipse at 50% 48%, rgba(255,255,255,0.62) 0%, rgba(210,228,245,0.35) 55%, rgba(168,198,226,0.45) 100%),
         linear-gradient(135deg, #c9dcef 0%, #dce8f3 50%, #c6daee 100%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255,255,255,0.85);
       box-shadow: var(--shadow);
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #41688f;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #1f3347;
-    }
-
-    .hero-sub {
-      margin: 6px 0 0;
-      font-size: 13px;
-      color: #4a627a;
-    }
-
-    /* Sticky Summary Bar */
-    .summary {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 13px 15px;
-      box-shadow: 0 10px 26px rgba(62, 102, 146, 0.10);
-      margin-bottom: 14px;
-    }
-
-    .summary-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .count-box {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .count-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .count-num {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent-dark);
-      letter-spacing: -0.02em;
-    }
-
-    .count-total {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .actions {
-      display: flex;
-      gap: 7px;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 8px 12px;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #6ba2d6 0%, #4e84b8 100%);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(78, 132, 184, 0.25);
-    }
-
-    .btn-ghost {
-      background: var(--chip-bg);
-      color: var(--muted);
-      border-color: var(--card-border);
-    }
-
-    /* Controls */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .chip {
-      appearance: none;
-      border: 1px solid var(--card-border);
-      background: #fff;
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent-dark);
-      font-weight: 700;
-    }
-
-    .chip.toggle.on {
-      background: #2f4b68;
-      border-color: #2f4b68;
-      color: #fff;
-    }
-
-    .divider-dot {
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: #c5d4e4;
-      margin: 0 2px;
-    }
-
-    /* Album Cards */
-    .album-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .album {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 15px 15px 13px;
-      box-shadow: var(--shadow);
-    }
-
-    .album-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 11px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #eef4fa;
-    }
-
-    .album-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .album-cover {
-      width: 54px;
-      height: 54px;
-      border-radius: 11px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: #e9f2fa;
-      border: 1px solid #e1ebf5;
-      box-shadow: 0 3px 10px rgba(60, 96, 138, 0.12);
-    }
-
-    .album-cover-fallback {
-      width: 54px;
-      height: 54px;
-      border-radius: 11px;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, #dcebfb 0%, #c8dfed 100%);
-      border: 1px solid #d5e5f4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      color: #46739f;
-    }
-
-    .album-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .album-badges {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-bottom: 3px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #eef4fa;
-      color: #4f6f8f;
-      letter-spacing: 0.01em;
-    }
-
-    .badge.jp {
-      background: #f0effc;
-      color: #5b54a3;
-    }
-
-    .badge.ost {
-      background: #fff2e8;
-      color: #b26532;
-    }
-
-    .badge.unreleased {
-      background: #e9f6f3;
-      color: #2e7a6b;
-    }
-
-    .album-date {
-      font-size: 11px;
-      color: #8294a8;
-      font-weight: 500;
-    }
-
-    .album-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: #1f2e3e;
-      letter-spacing: -0.015em;
-    }
-
-    .album-count {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .tracks {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 7px;
-    }
-
-    .track {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 11px;
-      border-radius: 12px;
-      border: 1px solid #e7eff8;
-      background: #fafcff;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.14s ease;
-    }
-
-    .track:hover {
-      border-color: #c6dcf0;
-      background: #f2f8ff;
-    }
-
-    .track.checked {
-      background: var(--checked-bg);
-      border-color: var(--checked-border);
-    }
-
-    .check {
-      width: 19px;
-      height: 19px;
-      border-radius: 6px;
-      border: 1.8px solid #b8cde0;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.14s ease;
-      font-size: 12px;
-      font-weight: 900;
-      color: transparent;
-    }
-
-    .track.checked .check {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .track-text {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .track-name {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-    }
-
-    .track.checked .track-name {
-      color: #244b72;
-      font-weight: 700;
-    }
-
-    .track-sub {
-      font-size: 11px;
-      color: #7c8fa3;
-      margin-top: 1px;
-    }
-
-    /* Empty state */
-    .empty {
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--card);
-      border: 1px dashed var(--card-border);
-      border-radius: var(--radius);
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      margin-top: 26px;
-      font-size: 12px;
-      color: #8294a8;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(16px);
-      background: rgba(31, 46, 62, 0.92);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 60;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Modal for image preview (mobile-friendly save) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 32, 46, 0.62);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 420px;
-      background: #fff;
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-      text-align: center;
-    }
-
-    .modal img {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid #e4eef7;
-      display: block;
       margin-bottom: 12px;
     }
+    .hero-eyebrow {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+      color: #41688f; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .hero h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #1f3347; }
+    .hero-sub { margin: 4px 0 0; font-size: 12.5px; color: #4a627a; }
 
-    .modal-tip {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0 0 12px;
+    /* Top Summary */
+    .summary {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .summary-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 9px;
+    }
+    .count-box { display: flex; align-items: baseline; gap: 5px; }
+    .count-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .count-num { font-size: 22px; font-weight: 800; color: var(--accent-dark); }
+    .count-total { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+
+    .actions { display: flex; gap: 6px; }
+    .btn {
+      appearance: none; border: 1px solid transparent; border-radius: 11px;
+      font-family: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 7px 11px; cursor: pointer; transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, #6ba2d6 0%, #4e84b8 100%);
+      color: #fff; box-shadow: 0 4px 12px rgba(78,132,184,0.25);
+    }
+    .btn-ghost { background: var(--chip-bg); color: var(--muted); border-color: var(--card-border); }
+
+    .controls { display: flex; flex-direction: column; gap: 7px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      appearance: none; border: 1px solid var(--card-border); background: #fff;
+      color: var(--muted); border-radius: 999px; padding: 5px 11px;
+      font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); font-weight: 700; }
+    .chip.toggle.on { background: #2f4b68; border-color: #2f4b68; color: #fff; }
+
+    /* Horizontal Album Cover Strip */
+    .strip-wrap {
+      margin: 0 -14px 12px;
+      padding: 4px 14px 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .strip-wrap::-webkit-scrollbar { display: none; }
+    .strip { display: flex; gap: 10px; width: max-content; }
+
+    .strip-item {
+      width: 72px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      cursor: pointer; user-select: none; flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+    .strip-item:active { transform: scale(0.95); }
+
+    .strip-cover-box {
+      position: relative; width: 68px; height: 68px; border-radius: 14px;
+      padding: 2.5px; background: transparent;
+      border: 2px solid transparent; transition: all 0.16s ease;
+    }
+    .strip-item.active .strip-cover-box {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(78, 132, 184, 0.28);
+      transform: translateY(-2px);
+    }
+    .strip-cover {
+      width: 100%; height: 100%; border-radius: 11px; object-fit: cover; display: block;
+      background: #e9f2fa;
+    }
+    .strip-fallback {
+      width: 100%; height: 100%; border-radius: 11px;
+      background: linear-gradient(135deg, #dcebfb 0%, #c8dfed 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .strip-badge {
+      position: absolute; right: -4px; bottom: -4px;
+      background: #2f4b68; color: #fff;
+      font-size: 9.5px; font-weight: 800; padding: 1.5px 5.5px;
+      border-radius: 999px; border: 1.5px solid #fff;
+      line-height: 1.25;
+    }
+    .strip-badge.zero { background: rgba(104, 122, 143, 0.85); }
+    .strip-item.active .strip-badge { background: var(--accent-dark); }
+
+    .strip-name {
+      font-size: 10.5px; font-weight: 600; color: var(--muted);
+      text-align: center; width: 72px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .strip-item.active .strip-name { color: var(--ink); font-weight: 800; }
+
+    /* Focused Single Album Stage */
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stage-head {
+      display: flex; align-items: center; gap: 14px;
+      padding-bottom: 14px; margin-bottom: 12px;
+      border-bottom: 1px solid #eef4fa;
+    }
+    .stage-cover {
+      width: 82px; height: 82px; border-radius: 14px; object-fit: cover;
+      flex-shrink: 0; background: #e9f2fa; border: 1px solid #e1ebf5;
+      box-shadow: 0 6px 18px rgba(60, 96, 138, 0.14);
+    }
+    .stage-fallback {
+      width: 82px; height: 82px; border-radius: 14px; flex-shrink: 0;
+      background: linear-gradient(135deg, #dcebfb 0%, #c8dfed 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 32px;
+    }
+    .stage-meta { min-width: 0; flex: 1; }
+    .badges { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block; font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px; background: #eef4fa; color: #4f6f8f;
+    }
+    .badge.jp { background: #f0effc; color: #5b54a3; }
+    .badge.ost { background: #fff2e8; color: #b26532; }
+    .badge.unreleased { background: #e9f6f3; color: #2e7a6b; }
+    .stage-date { font-size: 11.5px; color: #8294a8; font-weight: 500; }
+    .stage-title { margin: 0; font-size: 18px; font-weight: 800; color: #1f2e3e; letter-spacing: -0.02em; }
+    .stage-album-count {
+      margin-top: 6px; display: inline-block;
+      font-size: 12px; font-weight: 700; color: var(--accent-dark);
+      background: var(--accent-soft); padding: 2px 9px; border-radius: 999px;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 8px;
+    /* Track List */
+    .tracks { display: flex; flex-direction: column; gap: 8px; }
+    .track {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 13px; border-radius: 13px;
+      border: 1px solid #e7eff8; background: #fafcff;
+      cursor: pointer; user-select: none; transition: all 0.14s ease;
+    }
+    .track.checked { background: var(--checked-bg); border-color: var(--checked-border); }
+    .check {
+      width: 21px; height: 21px; border-radius: 7px;
+      border: 1.8px solid #b8cde0; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 13px; font-weight: 900; color: transparent;
+    }
+    .track.checked .check { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .track-text { min-width: 0; flex: 1; }
+    .track-name { font-size: 14px; font-weight: 600; color: var(--ink); word-break: keep-all; }
+    .track.checked .track-name { color: #244b72; font-weight: 700; }
+    .track-sub { font-size: 11.5px; color: #7c8fa3; margin-top: 1px; }
+
+    /* Prev / Next Album Navigation */
+    .stage-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 15px; padding-top: 12px;
+      border-top: 1px solid #eef4fa;
+    }
+    .nav-btn {
+      appearance: none; border: 1px solid var(--card-border); background: #f4f8fc;
+      color: var(--ink); border-radius: 11px; padding: 9px 14px;
+      font-family: inherit; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; flex: 1; transition: background 0.14s ease;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: default; }
+    .nav-pos { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .empty {
+      text-align: center; padding: 34px 16px; color: var(--muted); font-size: 13.5px;
     }
 
-    .modal-actions .btn {
-      flex: 1;
-      padding: 11px;
-      font-size: 13.5px;
+    .footer {
+      text-align: center; margin-top: 22px; font-size: 12px; color: #8294a8;
     }
 
-    @media (max-width: 430px) {
-      .tracks {
-        grid-template-columns: 1fr;
-      }
-      .summary-top {
-        flex-wrap: wrap;
-      }
-      .actions {
-        width: 100%;
-      }
-      .actions .btn-primary {
-        flex: 1;
-      }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(31,46,62,0.92); color: #fff;
+      font-size: 13px; font-weight: 600; padding: 10px 16px;
+      border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: all 0.22s ease; z-index: 60; white-space: nowrap;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20,32,46,0.62);
+      backdrop-filter: blur(4px); display: none;
+      align-items: center; justify-content: center; padding: 18px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 420px; background: #fff;
+      border-radius: 22px; padding: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28); text-align: center;
+    }
+    .modal img { width: 100%; border-radius: 14px; border: 1px solid #e4eef7; display: block; margin-bottom: 12px; }
+    .modal-tip { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-actions .btn { flex: 1; padding: 11px; font-size: 13.5px; }
   </style>
 </head>
 <body>
@@ -530,7 +276,7 @@
     <header class="hero">
       <div class="hero-eyebrow">Live Setlist Archive</div>
       <h1>N.Flying 라이브 체크리스트</h1>
-      <p class="hero-sub">콘서트·페스티벌에서 직접 들은 엔플라잉 노래를 체크해 보세요</p>
+      <p class="hero-sub">위 앨범을 좌우로 넘기며 들은 곡을 체크해 보세요</p>
     </header>
 
     <section class="summary" aria-label="요약 및 필터">
@@ -560,14 +306,17 @@
       </div>
     </section>
 
-    <main class="album-list" id="albumList"></main>
+    <div class="strip-wrap" id="stripWrap">
+      <div class="strip" id="albumStrip" role="tablist" aria-label="앨범 선택"></div>
+    </div>
+
+    <main class="stage" id="albumStage"></main>
 
     <footer class="footer">
-      체크 기록은 이 기기 브라우저에 자동 저장돼요 · ~2026-12-27 기준 (중복곡 제외)<br />
+      체크 기록은 이 기기 브라우저에 자동 저장돼요 · ~2026-12-27 기준 (중복곡 제외)
     </footer>
   </div>
 
-  <!-- Result Card Modal -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="결과 카드 미리보기">
     <div class="modal">
       <img id="resultImg" alt="N.Flying 라이브 체크리스트 결과 카드" />
@@ -585,8 +334,6 @@
   <script>
     const STORAGE_KEY = "nflying_live_checklist_v1";
 
-    // Unique tracks ordered by release date (duplicates removed: e.g., Rooftop/Like a Flower kept in original singles,
-    // Man on the Moon 10 tracks excluded from TURBULENCE repackage, Our Ending kept in pre-release single)
     const ALBUM_COVERS = {
   "kr-mini-1": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/10/c8/b5/10c8b5f8-777c-b337-c234-6246f2bf475a/8809435815348_cover.jpg/300x300bb.jpg",
   "kr-single-1": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/28/20/3e282068-a89b-737e-70fe-3ac4ce45e8bc/8809435819285_cover.jpg/300x300bb.jpg",
@@ -983,7 +730,8 @@
       filter: "all",
       showJp: true,
       showOst: true,
-      showUnreleased: true
+      showUnreleased: true,
+      selectedAlbumId: ALBUMS[0].id
     };
 
     try {
@@ -994,9 +742,7 @@
     } catch (_) {}
 
     function persist() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
 
     function isAlbumIncluded(album) {
@@ -1007,8 +753,7 @@
     }
 
     function getCounts() {
-      let total = 0;
-      let heard = 0;
+      let total = 0, heard = 0;
       for (const a of ALBUMS) {
         if (!isAlbumIncluded(a)) continue;
         for (const t of a.tracks) {
@@ -1026,7 +771,12 @@
       return "badge";
     }
 
-    function render() {
+    function scrollActiveIntoView() {
+      const el = document.querySelector(".strip-item.active");
+      if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    function render(autoScroll = false) {
       const { heard, total } = getCounts();
       document.getElementById("heardCount").textContent = heard;
       document.getElementById("visibleTotal").textContent = total;
@@ -1038,50 +788,89 @@
       document.getElementById("toggleOst").classList.toggle("on", state.showOst);
       document.getElementById("toggleUnreleased").classList.toggle("on", state.showUnreleased);
 
-      const list = document.getElementById("albumList");
-      list.innerHTML = "";
+      const visibleAlbums = ALBUMS.filter(isAlbumIncluded);
+      if (!visibleAlbums.some(a => a.id === state.selectedAlbumId) && visibleAlbums.length > 0) {
+        state.selectedAlbumId = visibleAlbums[0].id;
+      }
 
-      let shownAlbums = 0;
-      for (const album of ALBUMS) {
-        if (!isAlbumIncluded(album)) continue;
-
-        const filteredTracks = album.tracks.filter(t => {
-          const isChecked = !!state.checked[t.id];
-          if (state.filter === "heard") return isChecked;
-          if (state.filter === "unheard") return !isChecked;
-          return true;
-        });
-
-        if (filteredTracks.length === 0) continue;
-        shownAlbums++;
-
+      // 1. Render horizontal cover strip
+      const strip = document.getElementById("albumStrip");
+      strip.innerHTML = "";
+      for (const album of visibleAlbums) {
         const albumHeard = album.tracks.filter(t => !!state.checked[t.id]).length;
-        const card = document.createElement("section");
-        card.className = "album";
+        const item = document.createElement("div");
+        item.className = "strip-item" + (album.id === state.selectedAlbumId ? " active" : "");
+        item.setAttribute("role", "tab");
+        item.setAttribute("aria-selected", album.id === state.selectedAlbumId ? "true" : "false");
 
-        const head = document.createElement("div");
-        head.className = "album-head";
         const coverUrl = ALBUM_COVERS[album.id];
-        const coverHtml = coverUrl
-          ? `<img class="album-cover" src="${coverUrl}" alt="${album.title} 커버" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'album-cover-fallback',textContent:'💿'}))" />`
-          : `<div class="album-cover-fallback">${album.category === 'unreleased' ? '❄️' : '💿'}</div>`;
-        head.innerHTML = `
-          <div class="album-left">
-            ${coverHtml}
-            <div class="album-meta">
-              <div class="album-badges">
-                <span class="${badgeClass(album.category)}">${album.badge}</span>
-                <span class="album-date">${album.date}</span>
-              </div>
-              <h2 class="album-title">${album.title}</h2>
-            </div>
-          </div>
-          <div class="album-count">${albumHeard} / ${album.tracks.length}</div>
-        `;
-        card.appendChild(head);
+        const coverInner = coverUrl
+          ? `<img class="strip-cover" src="${coverUrl}" alt="${album.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'strip-fallback',textContent:'💿'}))" />`
+          : `<div class="strip-fallback">${album.category === "unreleased" ? "❄️" : "💿"}</div>`;
 
-        const grid = document.createElement("div");
-        grid.className = "tracks";
+        item.innerHTML = `
+          <div class="strip-cover-box">
+            ${coverInner}
+            <span class="strip-badge${albumHeard === 0 ? " zero" : ""}">${albumHeard}/${album.tracks.length}</span>
+          </div>
+          <div class="strip-name">${album.title}</div>
+        `;
+        item.addEventListener("click", () => {
+          state.selectedAlbumId = album.id;
+          persist();
+          render(true);
+        });
+        strip.appendChild(item);
+      }
+
+      if (autoScroll) setTimeout(scrollActiveIntoView, 30);
+
+      // 2. Render focused single album stage
+      const stage = document.getElementById("albumStage");
+      const curIdx = visibleAlbums.findIndex(a => a.id === state.selectedAlbumId);
+      const album = visibleAlbums[curIdx];
+      if (!album) {
+        stage.innerHTML = `<div class="empty">표시할 앨범이 없어요.</div>`;
+        return;
+      }
+
+      const albumHeard = album.tracks.filter(t => !!state.checked[t.id]).length;
+      const filteredTracks = album.tracks.filter(t => {
+        const isChecked = !!state.checked[t.id];
+        if (state.filter === "heard") return isChecked;
+        if (state.filter === "unheard") return !isChecked;
+        return true;
+      });
+
+      const coverUrl = ALBUM_COVERS[album.id];
+      const stageCover = coverUrl
+        ? `<img class="stage-cover" src="${coverUrl}" alt="${album.title}" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'stage-fallback',textContent:'💿'}))" />`
+        : `<div class="stage-fallback">${album.category === "unreleased" ? "❄️" : "💿"}</div>`;
+
+      stage.innerHTML = `
+        <div class="stage-head">
+          ${stageCover}
+          <div class="stage-meta">
+            <div class="badges">
+              <span class="${badgeClass(album.category)}">${album.badge}</span>
+              <span class="stage-date">${album.date}</span>
+            </div>
+            <h2 class="stage-title">${album.title}</h2>
+            <div class="stage-album-count">이 앨범 들은 곡 ${albumHeard} / ${album.tracks.length}</div>
+          </div>
+        </div>
+        <div class="tracks" id="stageTracks"></div>
+        <div class="stage-nav">
+          <button class="nav-btn" id="prevBtn" type="button" ${curIdx <= 0 ? "disabled" : ""}>◀ 이전 앨범</button>
+          <span class="nav-pos">${curIdx + 1} / ${visibleAlbums.length}</span>
+          <button class="nav-btn" id="nextBtn" type="button" ${curIdx >= visibleAlbums.length - 1 ? "disabled" : ""}>다음 앨범 ▶</button>
+        </div>
+      `;
+
+      const tracksEl = document.getElementById("stageTracks");
+      if (filteredTracks.length === 0) {
+        tracksEl.innerHTML = `<div class="empty">${state.filter === "heard" ? "이 앨범에서 아직 체크한 곡이 없어요." : "이 앨범 곡을 모두 들으셨어요! 🎉"}</div>`;
+      } else {
         for (const track of filteredTracks) {
           const isChecked = !!state.checked[track.id];
           const el = document.createElement("div");
@@ -1100,28 +889,29 @@
             if (state.checked[track.id]) delete state.checked[track.id];
             else state.checked[track.id] = true;
             persist();
-            render();
+            render(false);
           };
           el.addEventListener("click", toggle);
           el.addEventListener("keydown", e => {
-            if (e.key === " " || e.key === "Enter") {
-              e.preventDefault();
-              toggle();
-            }
+            if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
           });
-          grid.appendChild(el);
+          tracksEl.appendChild(el);
         }
-        card.appendChild(grid);
-        list.appendChild(card);
       }
 
-      if (shownAlbums === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = state.filter === "heard"
-          ? "아직 체크한 들은 곡이 없어요. 공연에서 들은 곡을 눌러 보세요!"
-          : "모든 곡을 다 들으셨어요! 🎉";
-        list.appendChild(empty);
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      if (prevBtn && curIdx > 0) {
+        prevBtn.addEventListener("click", () => {
+          state.selectedAlbumId = visibleAlbums[curIdx - 1].id;
+          persist(); render(true);
+        });
+      }
+      if (nextBtn && curIdx < visibleAlbums.length - 1) {
+        nextBtn.addEventListener("click", () => {
+          state.selectedAlbumId = visibleAlbums[curIdx + 1].id;
+          persist(); render(true);
+        });
       }
     }
 
@@ -1133,173 +923,100 @@
       window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
     }
 
-    // Filter events
     document.querySelectorAll("[data-filter]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.filter = btn.dataset.filter;
-        persist();
-        render();
-      });
+      btn.addEventListener("click", () => { state.filter = btn.dataset.filter; persist(); render(false); });
     });
-    document.getElementById("toggleJp").addEventListener("click", () => {
-      state.showJp = !state.showJp;
-      persist();
-      render();
-    });
-    document.getElementById("toggleOst").addEventListener("click", () => {
-      state.showOst = !state.showOst;
-      persist();
-      render();
-    });
-    document.getElementById("toggleUnreleased").addEventListener("click", () => {
-      state.showUnreleased = !state.showUnreleased;
-      persist();
-      render();
-    });
+    document.getElementById("toggleJp").addEventListener("click", () => { state.showJp = !state.showJp; persist(); render(false); });
+    document.getElementById("toggleOst").addEventListener("click", () => { state.showOst = !state.showOst; persist(); render(false); });
+    document.getElementById("toggleUnreleased").addEventListener("click", () => { state.showUnreleased = !state.showUnreleased; persist(); render(false); });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (Object.keys(state.checked).length === 0) {
-        showToast("초기화할 체크 기록이 없어요.");
-        return;
-      }
+      if (Object.keys(state.checked).length === 0) { showToast("초기화할 체크 기록이 없어요."); return; }
       if (confirm("체크한 들은 곡 기록을 모두 초기화할까요?")) {
-        state.checked = {};
-        persist();
-        render();
-        showToast("초기화했어요!");
+        state.checked = {}; persist(); render(false); showToast("초기화했어요!");
       }
     });
 
-    // Generate shareable 1080x1350 result card image
     function generateResultCard() {
       const canvas = document.getElementById("cardCanvas");
       const ctx = canvas.getContext("2d");
       const W = 1080, H = 1350;
 
-      // Soft frosted ice-blue gradient background
       const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, "#dbeaf8");
-      grad.addColorStop(0.5, "#eef5fc");
-      grad.addColorStop(1, "#d5e5f4");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
+      grad.addColorStop(0, "#dbeaf8"); grad.addColorStop(0.5, "#eef5fc"); grad.addColorStop(1, "#d5e5f4");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
 
-      // Subtle snowflakes dots
       ctx.fillStyle = "rgba(255,255,255,0.68)";
       for (let i = 0; i < 42; i++) {
-        const x = ((i * 257) % (W - 80)) + 40;
-        const y = ((i * 397) % (H - 80)) + 40;
-        const r = (i % 4) + 2;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(((i * 257) % (W - 80)) + 40, ((i * 397) % (H - 80)) + 40, (i % 4) + 2, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Inner white frosted card
       const pad = 74;
-      const cw = W - pad * 2;
-      const ch = H - pad * 2;
       ctx.fillStyle = "rgba(255,255,255,0.92)";
-      ctx.beginPath();
-      ctx.roundRect(pad, pad, cw, ch, 44);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,1)";
-      ctx.lineWidth = 3;
-      ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, 44); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke();
 
-      // Header
       ctx.textAlign = "center";
-      ctx.fillStyle = "#5b82a8";
-      ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "#5b82a8"; ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText("N.FLYING LIVE SETLIST CHECKLIST", W / 2, 168);
 
-      ctx.fillStyle = "#1f3246";
-      ctx.font = "800 58px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "#1f3246"; ctx.font = "800 58px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText("엔플라잉 라이브 기록", W / 2, 248);
 
-      // Big count pill
       const { heard, total } = getCounts();
       const unheard = total - heard;
       ctx.fillStyle = "#e8f2fc";
-      ctx.beginPath();
-      ctx.roundRect(W / 2 - 280, 305, 560, 180, 34);
-      ctx.fill();
+      ctx.beginPath(); ctx.roundRect(W / 2 - 280, 305, 560, 180, 34); ctx.fill();
 
-      ctx.fillStyle = "#52789e";
-      ctx.font = "700 28px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "#52789e"; ctx.font = "700 28px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText("지금까지 라이브로 들은 곡", W / 2, 368);
 
-      ctx.fillStyle = "#2b5e91";
-      ctx.font = "800 84px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "#2b5e91"; ctx.font = "800 84px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText(`${heard}곡`, W / 2, 456);
 
-      // Sub line (total & unheard)
-      ctx.fillStyle = "#62768c";
-      ctx.font = "600 28px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "#62768c"; ctx.font = "600 28px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText(`전체 ${total}곡 중 · 아직 못 들은 곡 ${unheard}곡`, W / 2, 540);
 
-      // Divider
-      ctx.strokeStyle = "#e4eef7";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(154, 588);
-      ctx.lineTo(W - 154, 588);
-      ctx.stroke();
+      ctx.strokeStyle = "#e4eef7"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(154, 588); ctx.lineTo(W - 154, 588); ctx.stroke();
 
-      // Album breakdown (Top 6 albums with heard tracks)
-      const included = ALBUMS.filter(isAlbumIncluded);
-      const albumStats = included
-        .map(a => ({
-          title: a.title,
-          heard: a.tracks.filter(t => !!state.checked[t.id]).length,
-          total: a.tracks.length
-        }))
-        .sort((a, b) => b.heard - a.heard);
+      const topList = ALBUMS.filter(isAlbumIncluded)
+        .map(a => ({ title: a.title, heard: a.tracks.filter(t => !!state.checked[t.id]).length, total: a.tracks.length }))
+        .sort((a, b) => b.heard - a.heard).slice(0, 6);
 
-      const topList = albumStats.slice(0, 6);
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#2e4863";
+      ctx.textAlign = "left"; ctx.fillStyle = "#2e4863";
       ctx.font = "800 30px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText("앨범별 들은 곡 TOP 6", 154, 650);
 
       let y = 716;
       for (const item of topList) {
         ctx.fillStyle = "#f7fbff";
-        ctx.beginPath();
-        ctx.roundRect(154, y - 40, W - 308, 68, 18);
-        ctx.fill();
-        ctx.strokeStyle = "#e2ecf6";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(154, y - 40, W - 308, 68, 18); ctx.fill();
+        ctx.strokeStyle = "#e2ecf6"; ctx.lineWidth = 1.5; ctx.stroke();
 
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#1f3246";
+        ctx.textAlign = "left"; ctx.fillStyle = "#1f3246";
         ctx.font = "700 27px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-        const displayTitle = item.title.length > 18 ? item.title.slice(0, 17) + "…" : item.title;
-        ctx.fillText(displayTitle, 182, y + 4);
+        const dt = item.title.length > 18 ? item.title.slice(0, 17) + "…" : item.title;
+        ctx.fillText(dt, 182, y + 4);
 
-        ctx.textAlign = "right";
-        ctx.fillStyle = item.heard > 0 ? "#2f679e" : "#8ea0b2";
+        ctx.textAlign = "right"; ctx.fillStyle = item.heard > 0 ? "#2f679e" : "#8ea0b2";
         ctx.font = "800 27px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
         ctx.fillText(`${item.heard} / ${item.total}`, W - 182, y + 4);
         y += 82;
       }
 
-      // Footer categories note & credit
       ctx.textAlign = "center";
       const opts = [
         state.showJp ? "일본곡 O" : "일본곡 X",
         state.showOst ? "OST·경연 O" : "OST·경연 X",
         state.showUnreleased ? "미발매 O" : "미발매 X"
       ].join("  ·  ");
-      ctx.fillStyle = "#7a8ea3";
-      ctx.font = "600 22px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "#7a8ea3"; ctx.font = "600 22px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText(opts, W / 2, 1188);
 
       const d = new Date();
       const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
-      ctx.fillStyle = "#486b8f";
-      ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillStyle = "#486b8f"; ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText(dateStr, W / 2, 1232);
 
       return canvas.toDataURL("image/png");
@@ -1311,29 +1028,21 @@
       document.getElementById("resultImg").src = lastCardDataUrl;
       document.getElementById("modalBackdrop").classList.add("open");
     });
-
     document.getElementById("closeModalBtn").addEventListener("click", () => {
       document.getElementById("modalBackdrop").classList.remove("open");
     });
-
     document.getElementById("modalBackdrop").addEventListener("click", e => {
-      if (e.target.id === "modalBackdrop") {
-        document.getElementById("modalBackdrop").classList.remove("open");
-      }
+      if (e.target.id === "modalBackdrop") document.getElementById("modalBackdrop").classList.remove("open");
     });
-
     document.getElementById("downloadImgBtn").addEventListener("click", () => {
       if (!lastCardDataUrl) return;
       const a = document.createElement("a");
-      a.href = lastCardDataUrl;
-      a.download = "nflying-live-checklist.png";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = lastCardDataUrl; a.download = "nflying-live-checklist.png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       showToast("결과 카드를 저장했어요!");
     });
 
-    render();
+    render(false);
   </script>
 </body>
 </html>
