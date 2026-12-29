@@ -878,8 +878,9 @@
           } else if (ratio >= 1) {
             colorStyle = "opacity: 1;";
           } else {
-            const solidStop = Math.max(0, pct - 10).toFixed(1);
-            const fadeStop = Math.min(100, pct + 14).toFixed(1);
+            const pctCapped = Math.min(84, pct);
+            const solidStop = Math.max(0, pctCapped - 4).toFixed(1);
+            const fadeStop = Math.min(88, pctCapped + 4).toFixed(1);
             const grad = `linear-gradient(to top, #000 ${solidStop}%, transparent ${fadeStop}%)`;
             colorStyle = `opacity: 1; -webkit-mask-image: ${grad}; mask-image: ${grad};`;
           }
