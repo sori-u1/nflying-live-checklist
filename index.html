@@ -809,6 +809,24 @@
       if (saved && typeof saved === "object") state = { ...state, ...saved };
     } catch (_) {}
 
+    let presetAdded = 0;
+    try {
+      const m = (location.hash || "").match(/check=([^&]+)/);
+      if (m) {
+        const validIds = new Set();
+        for (const a of ALBUMS) for (const t of a.tracks) validIds.add(t.id);
+        const ids = decodeURIComponent(m[1]).split(",").map(s => s.trim()).filter(Boolean);
+        for (const id of ids) {
+          if (validIds.has(id) && !state.checked[id]) {
+            state.checked[id] = true;
+            presetAdded++;
+          }
+        }
+        if (presetAdded > 0) persist();
+        if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+      }
+    } catch (_) {}
+
     function persist() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
@@ -1210,6 +1228,7 @@
     });
 
     renderMain();
+    if (presetAdded > 0) showToast(presetAdded + "곡이 한 번에 체크됐어요!");
   </script>
 </body>
 </html>
