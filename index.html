@@ -903,6 +903,43 @@
       }
     } catch (_) {}
 
+    const SAME_SONG_IDS = (() => {
+      const byName = new Map();
+      for (const a of ALBUMS) {
+        for (const t of a.tracks) {
+          if (!byName.has(t.name)) byName.set(t.name, []);
+          byName.get(t.name).push(t.id);
+        }
+      }
+      const map = {};
+      for (const ids of byName.values()) {
+        for (const id of ids) map[id] = ids;
+      }
+      return map;
+    })();
+
+    function toggleTrack(trackId) {
+      const ids = SAME_SONG_IDS[trackId] || [trackId];
+      const next = !state.checked[trackId];
+      for (const id of ids) {
+        if (next) state.checked[id] = true;
+        else delete state.checked[id];
+      }
+    }
+
+    function syncDuplicates() {
+      let changed = false;
+      for (const id of Object.keys(state.checked)) {
+        if (!state.checked[id]) continue;
+        for (const sib of (SAME_SONG_IDS[id] || [])) {
+          if (!state.checked[sib]) { state.checked[sib] = true; changed = true; }
+        }
+      }
+      if (changed) persist();
+    }
+
+    syncDuplicates();
+
     function persist() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
@@ -1049,8 +1086,7 @@
               </div>
             `;
             row.addEventListener("click", () => {
-              if (state.checked[track.id]) delete state.checked[track.id];
-              else state.checked[track.id] = true;
+              toggleTrack(track.id);
               persist();
               renderMain();
             });
@@ -1113,8 +1149,7 @@
           </div>
         `;
         el.addEventListener("click", () => {
-          if (state.checked[track.id]) delete state.checked[track.id];
-          else state.checked[track.id] = true;
+          toggleTrack(track.id);
           persist();
           renderMain();
           renderSheet();
