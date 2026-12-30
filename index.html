@@ -290,6 +290,24 @@
     .track-name { font-size: 14px; font-weight: 600; color: var(--ink); word-break: keep-all; }
     .track.checked .track-name { color: #244b72; font-weight: 700; }
     .track-sub { font-size: 11.5px; color: #7c8fa3; margin-top: 1px; }
+    .title-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e8f1fb;
+      color: #2f6db0;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      vertical-align: 1px;
+      line-height: 1.45;
+    }
+    .track.checked .title-badge,
+    .flat-track.checked .title-badge {
+      background: #2f6db0;
+      color: #fff;
+    }
 
     .sheet-foot { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #eef4fa; flex-shrink: 0; }
     .sheet-foot .btn { padding: 10px; font-size: 13px; }
@@ -437,7 +455,7 @@
         title: "기가 막혀",
         tracks: [
           { id: "awesome-1", name: "One N Only" },
-          { id: "awesome-2", name: "기가 막혀 (Awesome)" },
+          { id: "awesome-2", name: "기가 막혀 (Awesome)", isTitle: true },
           { id: "awesome-3", name: "가슴이 놀래 (Heartbreak)" },
           { id: "awesome-4", name: "All In" },
           { id: "awesome-5", name: "1분 (1 Minute)" }
@@ -450,7 +468,7 @@
         date: "2015.10.22",
         title: "Lonely",
         tracks: [
-          { id: "lonely-1", name: "Lonely" },
+          { id: "lonely-1", name: "Lonely", isTitle: true },
           { id: "lonely-2", name: "Knock Knock" },
           { id: "lonely-3", name: "뻔뻔" }
         ]
@@ -463,7 +481,7 @@
         title: "THE REAL : N.Flying",
         tracks: [
           { id: "real-1", name: "Let's Get Down To It" },
-          { id: "real-2", name: "진짜가 나타났다" },
+          { id: "real-2", name: "진짜가 나타났다", isTitle: true },
           { id: "real-3", name: "다행이야" },
           { id: "real-4", name: "정리가 안돼" },
           { id: "real-5", name: "짠해" },
@@ -478,7 +496,7 @@
         title: "THE HOTTEST : N.Flying",
         tracks: [
           { id: "hottest-1", name: "그러니까 우리" },
-          { id: "hottest-2", name: "뜨거운 감자" },
+          { id: "hottest-2", name: "뜨거운 감자", isTitle: true },
           { id: "hottest-3", name: "골목길에서" },
           { id: "hottest-4", name: "I Know U Know" },
           { id: "hottest-5", name: "이보다 좋을까" },
@@ -492,7 +510,7 @@
         date: "2018.05.16",
         title: "HOW ARE YOU?",
         tracks: [
-          { id: "hay-1", name: "HOW R U TODAY" },
+          { id: "hay-1", name: "HOW R U TODAY", isTitle: true },
           { id: "hay-2", name: "UP ALL NIGHT" },
           { id: "hay-3", name: "팔불출" },
           { id: "hay-4", name: "ANYWAY" },
@@ -506,7 +524,7 @@
         date: "2018.10.26",
         title: "FLY HIGH PROJECT #1 '꽃'",
         tracks: [
-          { id: "fhp1-1", name: "꽃 (Like a Flower)" }
+          { id: "fhp1-1", name: "꽃 (Like a Flower)", isTitle: true }
         ]
       },
       {
@@ -516,7 +534,7 @@
         date: "2019.01.02",
         title: "FLY HIGH PROJECT #2 '옥탑방'",
         tracks: [
-          { id: "fhp2-1", name: "옥탑방 (Rooftop)" },
+          { id: "fhp2-1", name: "옥탑방 (Rooftop)", isTitle: true },
           { id: "fhp2-2", name: "WINTER WINTER" }
         ]
       },
@@ -527,7 +545,7 @@
         date: "2019.04.24",
         title: "봄이 부시게",
         tracks: [
-          { id: "spring-1", name: "봄이 부시게 (Spring Memories)" },
+          { id: "spring-1", name: "봄이 부시게 (Spring Memories)", isTitle: true },
           { id: "spring-2", name: "놔 (Leave It)" },
           { id: "spring-3", name: "불놀이 (Flowerwork)" },
           { id: "spring-4", name: "Preview" },
@@ -542,7 +560,7 @@
         date: "2019.10.15",
         title: "야호(夜好)",
         tracks: [
-          { id: "yaho-1", name: "굿밤 (GOOD BAM)" },
+          { id: "yaho-1", name: "굿밤 (GOOD BAM)", isTitle: true },
           { id: "yaho-2", name: "Autumn Dream" },
           { id: "yaho-3", name: "ㅈㅅ (Pardon?)" },
           { id: "yaho-4", name: "4242" },
@@ -556,7 +574,7 @@
         date: "2019.12.20",
         title: "다들어줄개 III",
         tracks: [
-          { id: "fine-1", name: "괜찮아 (It's fine)" }
+          { id: "fine-1", name: "괜찮아 (It's fine)", isTitle: true }
         ]
       },
       {
@@ -566,7 +584,7 @@
         date: "2020.06.10",
         title: "So, 通 (소통)",
         tracks: [
-          { id: "sotong-1", name: "아 진짜요. (Oh really.)" },
+          { id: "sotong-1", name: "아 진짜요. (Oh really.)", isTitle: true },
           { id: "sotong-2", name: "FLOWER FANTASY" },
           { id: "sotong-3", name: "꽃바람 (YOUTH)" },
           { id: "sotong-4", name: "아무거나 (I'M GONNA)" },
@@ -581,7 +599,7 @@
         date: "2020.07.24",
         title: "STARLIGHT",
         tracks: [
-          { id: "starlight-1", name: "STARLIGHT" }
+          { id: "starlight-1", name: "STARLIGHT", isTitle: true }
         ]
       },
       {
@@ -591,7 +609,7 @@
         date: "2021.06.07",
         title: "Man on the Moon",
         tracks: [
-          { id: "motm-1", name: "Moonshot" },
+          { id: "motm-1", name: "Moonshot", isTitle: true },
           { id: "motm-2", name: "Ask" },
           { id: "motm-3", name: "쉼표 (Comma,)" },
           { id: "motm-4", name: "지우개 (Undo)" },
@@ -610,7 +628,7 @@
         date: "2021.10.06",
         title: "TURBULENCE",
         tracks: [
-          { id: "turb-1", name: "Sober" },
+          { id: "turb-1", name: "Sober", isTitle: true },
           { id: "turb-2", name: "피었습니다. (Into Bloom)" },
           { id: "turb-3", name: "Video Therapy" }
         ]
@@ -622,7 +640,7 @@
         date: "2022.10.17",
         title: "Dearest",
         tracks: [
-          { id: "dearest-1", name: "폭망 (I Like You)" },
+          { id: "dearest-1", name: "폭망 (I Like You)", isTitle: true },
           { id: "dearest-2", name: "그 밤 (The Night)" },
           { id: "dearest-3", name: "Firefly" },
           { id: "dearest-4", name: "일 (1)" },
@@ -637,7 +655,7 @@
         date: "2023.05.20",
         title: "Once in a BLUE MOON",
         tracks: [
-          { id: "bm-1", name: "Blue Moon" },
+          { id: "bm-1", name: "Blue Moon", isTitle: true },
           { id: "bm-2", name: "TREE" }
         ]
       },
@@ -648,7 +666,7 @@
         date: "2024.06.25",
         title: "네가 내 마음에 자리 잡았다",
         tracks: [
-          { id: "intoyou-1", name: "네가 내 마음에 자리 잡았다 (Into You)" }
+          { id: "intoyou-1", name: "네가 내 마음에 자리 잡았다 (Into You)", isTitle: true }
         ]
       },
       {
@@ -659,7 +677,7 @@
         title: "Everlasting",
         tracks: [
           { id: "ever-1", name: "Songbird (Korean Ver.)" },
-          { id: "ever-2", name: "만년설 (Everlasting)" },
+          { id: "ever-2", name: "만년설 (Everlasting)", isTitle: true },
           { id: "ever-3", name: "사랑을 마주하고 (Rise Again)" },
           { id: "ever-4", name: "Love You Like That" },
           { id: "ever-5", name: "하나둘씩 (Love In Memory)" },
@@ -679,7 +697,7 @@
         date: "2026.06.02",
         title: "환절기 (換節期)",
         tracks: [
-          { id: "season-1", name: "환절기 (換節期)" }
+          { id: "season-1", name: "환절기 (換節期)", isTitle: true }
         ]
       },
       {
@@ -689,7 +707,7 @@
         date: "2026.09.28",
         title: "아는 결말 (Our Ending)",
         tracks: [
-          { id: "ending-1", name: "아는 결말 (Our Ending)" }
+          { id: "ending-1", name: "아는 결말 (Our Ending)", isTitle: true }
         ]
       },
       {
@@ -699,7 +717,7 @@
         date: "2026.10.08",
         title: "Still",
         tracks: [
-          { id: "still-1", name: "잔불 (Still)" },
+          { id: "still-1", name: "잔불 (Still)", isTitle: true },
           { id: "still-2", name: "고생했어 (My Dearest)" },
           { id: "still-3", name: "나를 사랑하지 않는 너에게 (Wake Up)" },
           { id: "still-4", name: "어쩌면 가장 서툰 내가 좋았어 (The Way We Were)" },
@@ -715,7 +733,7 @@
         date: "2026.12.14",
         title: "스노우볼",
         tracks: [
-          { id: "snow-1", name: "스노우볼" }
+          { id: "snow-1", name: "스노우볼", isTitle: true }
         ]
       },
       {
@@ -762,7 +780,7 @@
         title: "BROTHERHOOD",
         tracks: [
           { id: "bh-1", name: "The World Is Mine" },
-          { id: "bh-2", name: "Stand By Me (JP)" },
+          { id: "bh-2", name: "Stand By Me (JP)", isTitle: true },
           { id: "bh-3", name: "Pinhole" },
           { id: "bh-4", name: "Wanna Be" },
           { id: "bh-5", name: "Color" },
@@ -969,7 +987,7 @@
               <div class="check">✓</div>
               ${miniInner}
               <div class="flat-info">
-                <div class="flat-name">${track.name}</div>
+                <div class="flat-name">${track.name}${track.isTitle ? `<span class="title-badge">TITLE</span>` : ""}</div>
                 <div class="flat-album">${album.title}${track.sub ? " · " + track.sub : ""}</div>
               </div>
             `;
@@ -1033,7 +1051,7 @@
         el.innerHTML = `
           <div class="check">✓</div>
           <div class="track-text">
-            <div class="track-name">${track.name}</div>
+            <div class="track-name">${track.name}${track.isTitle ? `<span class="title-badge">TITLE</span>` : ""}</div>
             ${track.sub ? `<div class="track-sub">${track.sub}</div>` : ""}
           </div>
         `;
