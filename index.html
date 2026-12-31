@@ -1228,43 +1228,43 @@
       ctx.fillText(`전체 ${total}곡 중 · 아직 못 들은 곡 ${unheard}곡`, W / 2, 522);
 
       ctx.strokeStyle = "#e4eef7"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(148, 568); ctx.lineTo(W - 148, 568); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(148, 574); ctx.lineTo(W - 148, 574); ctx.stroke();
 
       const topList = ALBUMS.filter(isAlbumIncluded)
         .map(a => ({ id: a.id, title: a.title, heard: a.tracks.filter(t => !!state.checked[t.id]).length, total: a.tracks.length }))
-        .sort((a, b) => b.heard - a.heard).slice(0, 6);
+        .sort((a, b) => b.heard - a.heard).slice(0, 5);
 
       const loadedCovers = await Promise.all(topList.map(item => loadCoverImage(ALBUM_COVERS[item.id])));
 
       ctx.textAlign = "left"; ctx.fillStyle = "#2e4863";
       ctx.font = "800 29px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText("앨범별 들은 곡 TOP 6", 148, 628);
+      ctx.fillText("앨범별 들은 곡 TOP 5", 148, 640);
 
       const jpLabel = state.showJp ? "일본앨범 포함" : "일본앨범 미포함";
       ctx.font = "700 20px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       const pillW = ctx.measureText(jpLabel).width + 30;
       const pillH = 34;
       const pillX = (W - 148) - pillW;
-      const pillY = 628 - 28;
+      const pillY = 640 - 28;
       ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 17);
       ctx.strokeStyle = state.showJp ? "#c4d6e8" : "#d5dce4"; ctx.lineWidth = 1.8; ctx.stroke();
       ctx.textAlign = "center";
       ctx.fillStyle = state.showJp ? "#486b8f" : "#6c7a89";
       ctx.fillText(jpLabel, pillX + pillW / 2, pillY + 24);
 
-      let y = 656;
+      let y = 674;
       for (let idx = 0; idx < topList.length; idx++) {
         const item = topList[idx];
         const coverImg = loadedCovers[idx];
-        const rowH = 74;
+        const rowH = 84;
 
         ctx.fillStyle = "#f7fbff";
-        ctx.beginPath(); ctx.roundRect(148, y, W - 296, rowH, 18); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(148, y, W - 296, rowH, 20); ctx.fill();
         ctx.strokeStyle = "#e2ecf6"; ctx.lineWidth = 1.5; ctx.stroke();
 
-        const cx = 160, cy = y + 10, cs = 54;
+        const cx = 162, cy = y + 12, cs = 60;
         ctx.save();
-        ctx.beginPath(); ctx.roundRect(cx, cy, cs, cs, 11); ctx.clip();
+        ctx.beginPath(); ctx.roundRect(cx, cy, cs, cs, 12); ctx.clip();
         if (coverImg) {
           ctx.drawImage(coverImg, cx, cy, cs, cs);
         } else {
@@ -1272,24 +1272,24 @@
         }
         ctx.restore();
         ctx.strokeStyle = "rgba(120,150,185,0.22)"; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.roundRect(cx, cy, cs, cs, 11); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(cx, cy, cs, cs, 12); ctx.stroke();
 
         ctx.textAlign = "left"; ctx.fillStyle = "#1f3246";
-        ctx.font = "700 26px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+        ctx.font = "700 27px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
         const dt = item.title.length > 16 ? item.title.slice(0, 15) + "…" : item.title;
-        ctx.fillText(dt, 232, y + 46);
+        ctx.fillText(dt, 242, y + 51);
 
         ctx.textAlign = "right"; ctx.fillStyle = item.heard > 0 ? "#2f679e" : "#8ea0b2";
-        ctx.font = "800 26px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-        ctx.fillText(`${item.heard} / ${item.total}`, W - 172, y + 46);
-        y += 86;
+        ctx.font = "800 27px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+        ctx.fillText(`${item.heard} / ${item.total}`, W - 174, y + 51);
+        y += 100;
       }
 
       ctx.textAlign = "center";
       const d = new Date();
       const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       ctx.fillStyle = "#486b8f"; ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(dateStr, W / 2, 1222);
+      ctx.fillText(dateStr, W / 2, 1218);
 
       ctx.textAlign = "right";
       ctx.fillStyle = "#94a6b8"; ctx.font = "600 16px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
