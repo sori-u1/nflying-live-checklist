@@ -1202,31 +1202,8 @@
       ctx.fillStyle = "#2b5e91"; ctx.font = "800 82px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText(`${heard}곡`, W / 2, 440);
 
-      const summaryText = `전체 ${total}곡 중 · 아직 못 들은 곡 ${unheard}곡`;
-      const jpLabel = state.showJp ? "일본앨범 포함" : "일본앨범 미포함";
-      ctx.font = "600 25px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      const summaryW = ctx.measureText(summaryText).width;
-      ctx.font = "700 20px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      const pillW = ctx.measureText(jpLabel).width + 30;
-      const gap = 14;
-      const rowTotalW = summaryW + gap + pillW;
-      const startX = (W - rowTotalW) / 2;
-
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#62768c";
-      ctx.font = "600 25px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(summaryText, startX, 520);
-
-      const pillH = 34;
-      const pillX = startX + summaryW + gap;
-      const pillY = 520 - 25;
-      ctx.fillStyle = state.showJp ? "#eef5fc" : "#f3f5f8";
-      ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 17); ctx.fill();
-      ctx.strokeStyle = state.showJp ? "#cfe1f2" : "#dce3eb"; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.textAlign = "center";
-      ctx.fillStyle = state.showJp ? "#486b8f" : "#6c7a89";
-      ctx.font = "700 20px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(jpLabel, pillX + pillW / 2, pillY + 24);
+      ctx.fillStyle = "#62768c"; ctx.font = "600 27px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText(`전체 ${total}곡 중 · 아직 못 들은 곡 ${unheard}곡`, W / 2, 522);
 
       ctx.strokeStyle = "#e4eef7"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(148, 568); ctx.lineTo(W - 148, 568); ctx.stroke();
@@ -1240,6 +1217,18 @@
       ctx.textAlign = "left"; ctx.fillStyle = "#2e4863";
       ctx.font = "800 29px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText("앨범별 들은 곡 TOP 6", 148, 628);
+
+      const jpLabel = state.showJp ? "일본앨범 포함" : "일본앨범 미포함";
+      ctx.font = "700 20px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      const pillW = ctx.measureText(jpLabel).width + 30;
+      const pillH = 34;
+      const pillX = (W - 148) - pillW;
+      const pillY = 628 - 28;
+      ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 17);
+      ctx.strokeStyle = state.showJp ? "#c4d6e8" : "#d5dce4"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = state.showJp ? "#486b8f" : "#6c7a89";
+      ctx.fillText(jpLabel, pillX + pillW / 2, pillY + 24);
 
       let y = 656;
       for (let idx = 0; idx < topList.length; idx++) {
@@ -1278,9 +1267,11 @@
       const d = new Date();
       const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       ctx.fillStyle = "#486b8f"; ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText(dateStr, W / 2, 1212);
-      ctx.fillStyle = "#8fa3b8"; ctx.font = "600 19px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText("sori-u1.github.io/nflying-live-checklist", W / 2, 1246);
+      ctx.fillText(dateStr, W / 2, 1222);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#94a6b8"; ctx.font = "600 16px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText("출처 · 소리유일 (sori.u1)", W - 148, 1252);
 
       return canvas.toDataURL("image/png");
     }
