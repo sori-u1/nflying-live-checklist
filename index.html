@@ -374,7 +374,7 @@
       </div>
 
       <div class="chip-row" role="group" aria-label="카테고리 포함 설정">
-        <button class="chip toggle on" id="toggleJp" type="button">일본곡 포함</button>
+        <button class="chip toggle on" id="toggleJp" type="button">일본앨범</button>
       </div>
     </section>
 
@@ -1251,7 +1251,7 @@
 
       ctx.textAlign = "center";
       const opts = [
-        state.showJp ? "일본곡 O" : "일본곡 X"
+        state.showJp ? "일본앨범 포함 O" : "일본앨범 포함 X"
       ].join("  ·  ");
       ctx.fillStyle = "#7a8ea3"; ctx.font = "600 22px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText(opts, W / 2, 1200);
