@@ -340,7 +340,15 @@
       border-radius: 22px; padding: 16px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.28); text-align: center;
     }
-    .modal img { width: 100%; border-radius: 14px; border: 1px solid #e4eef7; display: block; margin-bottom: 12px; }
+    .modal img { width: 100%; border-radius: 14px; border: 1px solid #e4eef7; display: block; margin-bottom: 10px; }
+    .nick-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .nick-row label { font-size: 12.5px; font-weight: 700; color: #486b8f; white-space: nowrap; }
+    .nick-input {
+      flex: 1; min-width: 0; border: 1.5px solid #d5e4f2; border-radius: 10px;
+      padding: 8px 11px; font-size: 13.5px; color: #1f3246; background: #f8fbff;
+      outline: none; font-family: inherit;
+    }
+    .nick-input:focus { border-color: #79a7d2; background: #fff; }
     .modal-tip { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
     .modal-actions { display: flex; gap: 8px; }
     .modal-actions .btn { flex: 1; padding: 11px; font-size: 13.5px; }
@@ -401,6 +409,10 @@
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="결과 카드 미리보기">
     <div class="modal">
       <img id="resultImg" alt="N.Flying 라이브 체크리스트 결과 카드" />
+      <div class="nick-row">
+        <label for="nicknameInput">닉네임</label>
+        <input class="nick-input" id="nicknameInput" type="text" maxlength="14" placeholder="선택 입력 (예: 엔피아)" />
+      </div>
       <p class="modal-tip">저장 버튼을 누르거나 이미지를 길게 눌러 갤러리에 저장하세요!</p>
       <div class="modal-actions">
         <button class="btn btn-ghost" id="closeModalBtn" type="button">닫기</button>
@@ -841,7 +853,8 @@
     let state = {
       checked: {},
       filter: "all",
-      showJp: true
+      showJp: true,
+      nickname: ""
     };
     let openAlbumId = null;
 
@@ -1188,8 +1201,17 @@
       ctx.fillStyle = "#5b82a8"; ctx.font = "700 24px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText("N.FLYING LIVE SETLIST CHECKLIST", W / 2, 162);
 
-      ctx.fillStyle = "#1f3246"; ctx.font = "800 56px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText("엔플라잉 라이브 기록", W / 2, 240);
+      const nick = (state.nickname || "").trim();
+      const cardTitle = nick ? `${nick}님의 엔플라잉 라이브 기록` : "엔플라잉 라이브 기록";
+      let titleSize = 56;
+      const maxTitleW = W - 260;
+      ctx.font = `800 ${titleSize}px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif`;
+      while (ctx.measureText(cardTitle).width > maxTitleW && titleSize > 30) {
+        titleSize -= 2;
+        ctx.font = `800 ${titleSize}px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif`;
+      }
+      ctx.fillStyle = "#1f3246";
+      ctx.fillText(cardTitle, W / 2, 240);
 
       const { heard, total } = getCounts();
       const unheard = total - heard;
@@ -1271,18 +1293,34 @@
 
       ctx.textAlign = "right";
       ctx.fillStyle = "#94a6b8"; ctx.font = "600 16px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
-      ctx.fillText("출처 · 소리유일 (sori.u1)", W - 148, 1252);
+      ctx.fillText("출처: 소리유일 (sori.u1)", W - 148, 1252);
 
       return canvas.toDataURL("image/png");
     }
 
     let lastCardDataUrl = "";
+    let nickTimer = null;
+    const nicknameInput = document.getElementById("nicknameInput");
+    nicknameInput.value = state.nickname || "";
+    nicknameInput.addEventListener("input", () => {
+      state.nickname = nicknameInput.value.slice(0, 14);
+      persist();
+      clearTimeout(nickTimer);
+      nickTimer = setTimeout(async () => {
+        if (!document.getElementById("modalBackdrop").classList.contains("open")) return;
+        try {
+          lastCardDataUrl = await generateResultCard();
+          document.getElementById("resultImg").src = lastCardDataUrl;
+        } catch (_) {}
+      }, 180);
+    });
     document.getElementById("saveCardBtn").addEventListener("click", async () => {
       const btn = document.getElementById("saveCardBtn");
       const orig = btn.textContent;
       btn.textContent = "만드는 중…";
       btn.disabled = true;
       try {
+        nicknameInput.value = state.nickname || "";
         lastCardDataUrl = await generateResultCard();
         document.getElementById("resultImg").src = lastCardDataUrl;
         document.getElementById("modalBackdrop").classList.add("open");
