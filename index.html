@@ -945,7 +945,9 @@
         if (f === "heard") btn.textContent = `들은 곡 (${heard})`;
         if (f === "unheard") btn.textContent = `못 들은 곡 (${unheard})`;
       });
-      document.getElementById("toggleJp").classList.toggle("on", state.showJp);
+      const toggleJpBtn = document.getElementById("toggleJp");
+      toggleJpBtn.classList.toggle("on", state.showJp);
+      toggleJpBtn.textContent = state.showJp ? "일본앨범 포함" : "일본앨범 미포함";
 
       const container = document.getElementById("mainContent");
       container.innerHTML = "";
@@ -1251,7 +1253,7 @@
 
       ctx.textAlign = "center";
       const opts = [
-        state.showJp ? "일본앨범 포함 O" : "일본앨범 포함 X"
+        state.showJp ? "일본앨범 포함" : "일본앨범 미포함"
       ].join("  ·  ");
       ctx.fillStyle = "#7a8ea3"; ctx.font = "600 22px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText(opts, W / 2, 1200);
