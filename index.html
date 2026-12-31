@@ -375,8 +375,6 @@
 
       <div class="chip-row" role="group" aria-label="카테고리 포함 설정">
         <button class="chip toggle on" id="toggleJp" type="button">일본곡 포함</button>
-        <button class="chip toggle on" id="toggleOst" type="button">OST · 경연 포함</button>
-        <button class="chip toggle on" id="toggleUnreleased" type="button">미발매곡 포함</button>
       </div>
     </section>
 
@@ -440,15 +438,13 @@
   "kr-ds-ending": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/ed/ec/32edecaa-2fbd-66d5-7d98-656e4757b055/8800388620652_cover.jpg/300x300bb.jpg",
   "kr-mini-9": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/e8/28/19e8284b-957f-e247-0687-72fd11faff9b/8800388635656_cover.jpg/300x300bb.jpg",
   "kr-ds-snowball": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2c/f8/b1/2cf8b143-bbd3-5b71-2a30-a616f7251eae/8800388629211_cover.jpg/300x300bb.jpg",
-  "ost-all": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/0e/52/2d0e52f0-fbe0-c97b-9508-9dd9c2263729/FrontCoverImage_1.jpg/300x300bb.jpg",
   "jp-basket": "https://s3-aop.plusmember.jp/prod/public/nflying/contents/discography/BASKET_500.jpg",
   "jp-oneandonly": "https://s3-aop.plusmember.jp/prod/public/nflying/contents/discography/NF2-cover_500.jpg",
   "jp-knockknock": "https://s3-aop.plusmember.jp/prod/public/nflying/contents/discography/B_TYCT39036_500.jpg",
   "jp-endless": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/2c/a1/8a/2ca18abb-b7f1-098a-3ad0-5b8d7f49fa69/00600406781307.rgb.jpg/300x300bb.jpg",
   "jp-doll": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/66/15/02/6615027d-0981-bbfd-cd38-70de390bfde3/4589907330374_cover.jpg/300x300bb.jpg",
   "jp-amnesia": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d7/b2/e1/d7b2e13c-8a73-3d44-8020-d5f65ca4dfb3/4589907330480_cover.png/300x300bb.jpg",
-  "jp-album-1": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/33/45/69/3345699c-f132-6673-8312-b5015f2a4c87/4589907330282_cover.jpg/300x300bb.jpg",
-  "unreleased-live": "./unreleased-cover.jpg"
+  "jp-album-1": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/33/45/69/3345699c-f132-6673-8312-b5015f2a4c87/4589907330282_cover.jpg/300x300bb.jpg"
 };
 
     const ALBUMS = [
@@ -752,30 +748,6 @@
         ]
       },
       {
-        id: "ost-all",
-        category: "ost",
-        badge: "OST · 경연곡",
-        date: "2018 ~ 2026.12",
-        title: "드라마 OST · 리메이크 · 경연",
-        tracks: [
-          { id: "ost-1", name: "예쁘다 예뻐", sub: "연애포차 OST · 2018" },
-          { id: "ost-2", name: "Let Me Show You", sub: "아는 와이프 OST · 2018" },
-          { id: "ost-3", name: "옥탑방 프리덤 (Rooftop Freedom)", sub: "더 콜 2 (UV×엔플라잉) · 2019" },
-          { id: "ost-thecall-2", name: "ROCKSTAR", sub: "더 콜 2 (딘딘×뮤지×엔플라잉) · 2019" },
-          { id: "ost-thecall-3", name: "Rain", sub: "더 콜 2 (노을×엔플라잉) · 2019" },
-          { id: "ost-thecall-4", name: "재껴라", sub: "더 콜 2 (UV×노을×딘딘×엔플라잉) · 2019" },
-          { id: "ost-4", name: "From You", sub: "앨리스 OST · 2020" },
-          { id: "ost-5", name: "I'll Find You", sub: "암행어사 OST · 2021" },
-          { id: "ost-6", name: "Chance", sub: "로드 오브 히어로즈 OST · 2021" },
-          { id: "ost-7", name: "너에게로 가는 길", sub: "영화 동감 리메이크 · 2022" },
-          { id: "ost-8", name: "아름다운 밤", sub: "모범택시 2 OST · 2023" },
-          { id: "ost-9", name: "Lover", sub: "리본프로젝트 리메이크 · 2023" },
-          { id: "ost-10", name: "Star", sub: "선재 업고 튀어 OST · 2024" },
-          { id: "ost-11", name: "사랑할수록", sub: "불후의 명곡 (이승협&유회승) · 2026" },
-          { id: "ost-12", name: "불꽃놀이", sub: "기프트 OST Part.7 · 2026.12.27" }
-        ]
-      },
-      {
         id: "jp-basket",
         category: "jp",
         badge: "인디즈 싱글 1집",
@@ -863,36 +835,13 @@
           { id: "jp-6", name: "Amnesia", isTitle: true },
           { id: "jp-amnesia-2", name: "Let Me Know" }
         ]
-      },
-      {
-        id: "unreleased-live",
-        category: "unreleased",
-        badge: "미발매 · 미공개",
-        date: "콘서트 · 자작곡",
-        title: "라이브 · 미발매 자작곡",
-        tracks: [
-          { id: "un-1", name: "오매불망", sub: "서동성 자작곡 · &CON2" },
-          { id: "un-2", name: "Film (필름)", sub: "유회승 자작곡 · &CON2" },
-          { id: "un-3", name: "Home Sweet Home", sub: "FOREST OF 2RAVELERS" },
-          { id: "un-4", name: "Forest", sub: "FOREST OF 2RAVELERS" },
-          { id: "un-5", name: "친구잖아", sub: "미공개 자작곡" },
-          { id: "un-6", name: "단골", sub: "미공개 자작곡" },
-          { id: "un-7", name: "위로", sub: "미공개 자작곡" },
-          { id: "un-8", name: "유리병 편지", sub: "미공개 자작곡" },
-          { id: "un-9", name: "기억의 밤", sub: "미공개 자작곡" },
-          { id: "un-10", name: "달빛", sub: "미공개 자작곡" },
-          { id: "un-11", name: "멍텅구리", sub: "미공개 자작곡" },
-          { id: "un-12", name: "하얀 크리스마스잖아요", sub: "이승협 & 유회승 미발매 자작곡 (2025)" }
-        ]
       }
     ];
 
     let state = {
       checked: {},
       filter: "all",
-      showJp: true,
-      showOst: true,
-      showUnreleased: true
+      showJp: true
     };
     let openAlbumId = null;
 
@@ -962,8 +911,6 @@
 
     function isAlbumIncluded(album) {
       if (album.category === "jp" && !state.showJp) return false;
-      if (album.category === "ost" && !state.showOst) return false;
-      if (album.category === "unreleased" && !state.showUnreleased) return false;
       return true;
     }
 
@@ -999,8 +946,6 @@
         if (f === "unheard") btn.textContent = `못 들은 곡 (${unheard})`;
       });
       document.getElementById("toggleJp").classList.toggle("on", state.showJp);
-      document.getElementById("toggleOst").classList.toggle("on", state.showOst);
-      document.getElementById("toggleUnreleased").classList.toggle("on", state.showUnreleased);
 
       const container = document.getElementById("mainContent");
       container.innerHTML = "";
@@ -1198,8 +1143,6 @@
       btn.addEventListener("click", () => { state.filter = btn.dataset.filter; persist(); renderMain(); });
     });
     document.getElementById("toggleJp").addEventListener("click", () => { state.showJp = !state.showJp; persist(); renderMain(); });
-    document.getElementById("toggleOst").addEventListener("click", () => { state.showOst = !state.showOst; persist(); renderMain(); });
-    document.getElementById("toggleUnreleased").addEventListener("click", () => { state.showUnreleased = !state.showUnreleased; persist(); renderMain(); });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       if (Object.keys(state.checked).length === 0) { showToast("초기화할 체크 기록이 없어요."); return; }
@@ -1308,9 +1251,7 @@
 
       ctx.textAlign = "center";
       const opts = [
-        state.showJp ? "일본곡 O" : "일본곡 X",
-        state.showOst ? "OST·경연 O" : "OST·경연 X",
-        state.showUnreleased ? "미발매 O" : "미발매 X"
+        state.showJp ? "일본곡 O" : "일본곡 X"
       ].join("  ·  ");
       ctx.fillStyle = "#7a8ea3"; ctx.font = "600 22px 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif";
       ctx.fillText(opts, W / 2, 1200);
